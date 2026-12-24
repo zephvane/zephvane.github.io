@@ -1,0 +1,22 @@
+# app-ads.txt for Zephvane
+# Canonical URL: https://zephvane.github.io/app-ads.txt
+#
+# HOW TO EDIT (before any app goes live with real ads):
+#   1. Open AdMob (https://apps.admob.com) and copy your Publisher ID.
+#      It looks like  pub-1234567890123456  (16 digits) and is shown under
+#      AdMob > Settings > Account information > Publisher ID.
+#      Note: your AdMob App ID is "ca-app-pub-...~...", use ONLY the "pub-..." part here.
+#   2. Replace pub-XXXXXXXXXXXXXXXX on the line below with that Publisher ID.
+#   3. Remove the leading "# " from that line so it becomes active.
+#   4. If you add mediation partners (e.g. AppLovin, Unity), add each partner's
+#      app-ads.txt line exactly as that partner publishes it.
+#   5. Push this file to the root of the zephvane/zephvane.github.io repository and
+#      check that https://zephvane.github.io/app-ads.txt loads as plain text.
+#   6. In Google Play Console, set the developer website to https://zephvane.github.io
+#      (Store settings > Store listing contact details / Developer website) so Google
+#      can find this file. Crawling can take up to about a day.
+#
+# Format (IAB Tech Lab app-ads.txt): <ad system domain>, <publisher ID>, <relationship>, <certification authority ID>
+# f08c47fec0942fa0 is Google's certification authority ID.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
