@@ -11,6 +11,11 @@
   <meta property="og:description" content="Simple, satisfying puzzle, card and arcade games for Android.">
   <meta property="og:url" content="https://zephvane.github.io/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zephvane.github.io/banners/hexa-flow-og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zephvane.github.io/banners/hexa-flow-og.jpg">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L28 9 V23 L16 30 L4 23 V9 Z' fill='%230f172a' stroke='%23f5b942' stroke-width='2.4'/%3E%3Cpath d='M9 20 L16 8 L23 20' fill='none' stroke='%23ffd27a' stroke-width='2.4'/%3E%3C/svg%3E">
   <style>
@@ -38,9 +43,14 @@
     .sub{color:var(--muted);margin:0 0 24px}
     section{padding:36px 0}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-    .card{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:16px}
+    .card{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:0;transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
     .card.wave1{border-color:rgba(245,185,66,.45)}
-    .card img{width:96px;height:96px;border-radius:22px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .thumb{display:block;width:100%;aspect-ratio:1024 / 500;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
+    .thumb img{display:block;width:100%;height:100%;aspect-ratio:1024 / 500;object-fit:cover;transition:transform .35s ease}
+    .thumb:hover img,.thumb:focus-visible img{transform:scale(1.04)}
+    .card-body{display:flex;gap:14px;align-items:flex-start;padding:16px;flex:1}
+    .card-body .icon{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
     .card h3{margin:0;font-size:19px}
     .genre{margin:2px 0 6px;color:var(--amber);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
     .desc{margin:0;color:var(--muted);font-size:14.5px}
@@ -52,7 +62,8 @@
     footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--muted);font-size:14px}
     footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
     footer a{margin-right:16px}
-    @media (max-width:520px){nav a{margin-left:12px;font-size:14px}.card img{width:72px;height:72px;border-radius:16px}}
+    @media (max-width:520px){nav a{margin-left:12px;font-size:14px}.card-body .icon{width:56px;height:56px;border-radius:14px}}
+    @media (prefers-reduced-motion:reduce){.card,.thumb img{transition:none}.thumb:hover img{transform:none}}
   </style>
 </head>
 <body>
@@ -85,183 +96,243 @@
       <p class="sub">A catalog of 20 original casual games. The first releases are on their way to Google Play.</p>
       <div class="grid">
       <article class="card wave1">
-        <img src="icons/hexa-flow.png" width="96" height="96" loading="lazy" alt="Hexa Flow app icon">
-        <div>
+        <a class="thumb" href="./play/hexa-flow/" aria-label="Play Hexa Flow preview"><img src="banners/hexa-flow.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Hexa Flow cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/hexa-flow.png" width="64" height="64" loading="lazy" alt="Hexa Flow app icon">
+          <div>
           <h3>Hexa Flow</h3>
           <p class="genre">Honeycomb Stack &amp; Merge</p>
           <p class="desc">Drag colored hex stacks onto an isometric honeycomb, merge matching tops, and burst chain combos.</p>
           <a class="play-link" href="./play/hexa-flow/" aria-label="Play Hexa Flow preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card wave1">
-        <img src="icons/ember-grid.png" width="96" height="96" loading="lazy" alt="Ember Grid app icon">
-        <div>
+        <a class="thumb" href="./play/ember-grid/" aria-label="Play Ember Grid preview"><img src="banners/ember-grid.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Ember Grid cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/ember-grid.png" width="64" height="64" loading="lazy" alt="Ember Grid app icon">
+          <div>
           <h3>Ember Grid</h3>
           <p class="genre">Block Puzzle</p>
           <p class="desc">Place faceted jewel blocks on an 8&times;8 grid, clear rows and columns, and forge Temple Relics.</p>
           <a class="play-link" href="./play/ember-grid/" aria-label="Play Ember Grid preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card wave1">
-        <img src="icons/solitaire-vault.png" width="96" height="96" loading="lazy" alt="Solitaire Vault app icon">
-        <div>
+        <a class="thumb" href="./play/solitaire-vault/" aria-label="Play Solitaire Vault preview"><img src="banners/solitaire-vault.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Solitaire Vault cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/solitaire-vault.png" width="64" height="64" loading="lazy" alt="Solitaire Vault app icon">
+          <div>
           <h3>Solitaire Vault</h3>
           <p class="genre">Klondike &amp; TriPeaks</p>
           <p class="desc">Classic Klondike and fast TriPeaks runs on a rich felt table, with daily deals and themes.</p>
           <a class="play-link" href="./play/solitaire-vault/" aria-label="Play Solitaire Vault preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card wave1">
-        <img src="icons/brick-nova.png" width="96" height="96" loading="lazy" alt="Brick Nova app icon">
-        <div>
+        <a class="thumb" href="./play/brick-nova/" aria-label="Play Brick Nova preview"><img src="banners/brick-nova.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Brick Nova cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/brick-nova.png" width="64" height="64" loading="lazy" alt="Brick Nova app icon">
+          <div>
           <h3>Brick Nova</h3>
           <p class="genre">Neon Brick Breaker</p>
           <p class="desc">Drag to aim glowing balls, preview bounces, and shatter neon bricks, shields and boss waves.</p>
           <a class="play-link" href="./play/brick-nova/" aria-label="Play Brick Nova preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/prism-sort.png" width="96" height="96" loading="lazy" alt="Prism Sort app icon">
-        <div>
+        <a class="thumb" href="./play/prism-sort/" aria-label="Play Prism Sort preview"><img src="banners/prism-sort.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Prism Sort cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/prism-sort.png" width="64" height="64" loading="lazy" alt="Prism Sort app icon">
+          <div>
           <h3>Prism Sort</h3>
           <p class="genre">Sort Puzzle</p>
           <p class="desc">Drag color stacks onto a hex board and merge matching stacks to clear the board.</p>
           <a class="play-link" href="./play/prism-sort/" aria-label="Play Prism Sort preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/deep-core-idle.png" width="96" height="96" loading="lazy" alt="Deep Core Idle app icon">
-        <div>
+        <a class="thumb" href="./play/deep-core-idle/" aria-label="Play Deep Core Idle preview"><img src="banners/deep-core-idle.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Deep Core Idle cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/deep-core-idle.png" width="64" height="64" loading="lazy" alt="Deep Core Idle app icon">
+          <div>
           <h3>Deep Core Idle</h3>
           <p class="genre">Idle / Incremental</p>
           <p class="desc">Dig deeper with drills and refineries, prestige for multipliers, and collect offline earnings.</p>
           <a class="play-link" href="./play/deep-core-idle/" aria-label="Play Deep Core Idle preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/orbit-breaker.png" width="96" height="96" loading="lazy" alt="Orbit Breaker app icon">
-        <div>
+        <a class="thumb" href="./play/orbit-breaker/" aria-label="Play Orbit Breaker preview"><img src="banners/orbit-breaker.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Orbit Breaker cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/orbit-breaker.png" width="64" height="64" loading="lazy" alt="Orbit Breaker app icon">
+          <div>
           <h3>Orbit Breaker</h3>
           <p class="genre">Arcade Roguelite</p>
           <p class="desc">Survive waves with auto-fire and pick upgrades between runs.</p>
           <a class="play-link" href="./play/orbit-breaker/" aria-label="Play Orbit Breaker preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/sizzle-rush.png" width="96" height="96" loading="lazy" alt="Sizzle Rush app icon">
-        <div>
+        <a class="thumb" href="./play/sizzle-rush/" aria-label="Play Sizzle Rush preview"><img src="banners/sizzle-rush.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Sizzle Rush cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/sizzle-rush.png" width="64" height="64" loading="lazy" alt="Sizzle Rush app icon">
+          <div>
           <h3>Sizzle Rush</h3>
           <p class="genre">Kitchen Tap-Idle</p>
           <p class="desc">Cook and serve across busy stations, chain combos, and grow your kitchen.</p>
           <a class="play-link" href="./play/sizzle-rush/" aria-label="Play Sizzle Rush preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/bistro-empire.png" width="96" height="96" loading="lazy" alt="Bistro Empire app icon">
-        <div>
+        <a class="thumb" href="./play/bistro-empire/" aria-label="Play Bistro Empire preview"><img src="banners/bistro-empire.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Bistro Empire cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/bistro-empire.png" width="64" height="64" loading="lazy" alt="Bistro Empire app icon">
+          <div>
           <h3>Bistro Empire</h3>
           <p class="genre">3D Arcade-Idle</p>
           <p class="desc">Carry stacked plates, serve tables, hire staff, and expand into new venues.</p>
           <a class="play-link" href="./play/bistro-empire/" aria-label="Play Bistro Empire preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/nova-drop.png" width="96" height="96" loading="lazy" alt="Nova Drop app icon">
-        <div>
+        <a class="thumb" href="./play/nova-drop/" aria-label="Play Nova Drop preview"><img src="banners/nova-drop.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Nova Drop cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/nova-drop.png" width="64" height="64" loading="lazy" alt="Nova Drop app icon">
+          <div>
           <h3>Nova Drop</h3>
           <p class="genre">Physics Merge Puzzle</p>
           <p class="desc">Drop and bounce orbs in an alchemy chamber and merge matches up the tiers.</p>
           <a class="play-link" href="./play/nova-drop/" aria-label="Play Nova Drop preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/bastion-pulse.png" width="96" height="96" loading="lazy" alt="Bastion Pulse app icon">
-        <div>
+        <a class="thumb" href="./play/bastion-pulse/" aria-label="Play Bastion Pulse preview"><img src="banners/bastion-pulse.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Bastion Pulse cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/bastion-pulse.png" width="64" height="64" loading="lazy" alt="Bastion Pulse app icon">
+          <div>
           <h3>Bastion Pulse</h3>
           <p class="genre">Turret-Merge Defense</p>
           <p class="desc">Deploy and merge hex turrets to hold back escalating waves and bosses.</p>
           <a class="play-link" href="./play/bastion-pulse/" aria-label="Play Bastion Pulse preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/relic-match.png" width="96" height="96" loading="lazy" alt="Relic Match app icon">
-        <div>
+        <a class="thumb" href="./play/relic-match/" aria-label="Play Relic Match preview"><img src="banners/relic-match.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Relic Match cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/relic-match.png" width="64" height="64" loading="lazy" alt="Relic Match app icon">
+          <div>
           <h3>Relic Match</h3>
           <p class="genre">Triple-Tile Puzzle</p>
           <p class="desc">Match three identical relic tiles from layered boards at a relaxed pace.</p>
           <a class="play-link" href="./play/relic-match/" aria-label="Play Relic Match preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/crown-gambit.png" width="96" height="96" loading="lazy" alt="Crown and Gambit app icon">
-        <div>
+        <a class="thumb" href="./play/crown-gambit/" aria-label="Play Crown and Gambit preview"><img src="banners/crown-gambit.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Crown and Gambit cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/crown-gambit.png" width="64" height="64" loading="lazy" alt="Crown and Gambit app icon">
+          <div>
           <h3>Crown &amp; Gambit</h3>
           <p class="genre">Chess &amp; Tactics</p>
           <p class="desc">Play chess against a tiered computer opponent and solve tactical puzzles.</p>
           <a class="play-link" href="./play/crown-gambit/" aria-label="Play Crown &amp; Gambit preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/blast-sudoku.png" width="96" height="96" loading="lazy" alt="Blast Sudoku app icon">
-        <div>
+        <a class="thumb" href="./play/blast-sudoku/" aria-label="Play Blast Sudoku preview"><img src="banners/blast-sudoku.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Blast Sudoku cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/blast-sudoku.png" width="64" height="64" loading="lazy" alt="Blast Sudoku app icon">
+          <div>
           <h3>Blast Sudoku</h3>
           <p class="genre">Logic Puzzle</p>
           <p class="desc">Solve 9&times;9 sudoku vaults in classic, timed and relaxed modes.</p>
           <a class="play-link" href="./play/blast-sudoku/" aria-label="Play Blast Sudoku preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/word-forge.png" width="96" height="96" loading="lazy" alt="Word Forge app icon">
-        <div>
+        <a class="thumb" href="./play/word-forge/" aria-label="Play Word Forge preview"><img src="banners/word-forge.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Word Forge cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/word-forge.png" width="64" height="64" loading="lazy" alt="Word Forge app icon">
+          <div>
           <h3>Word Forge</h3>
           <p class="genre">Word Puzzle</p>
           <p class="desc">Swipe letters on the wheel to fill interlocking crossword grids.</p>
           <a class="play-link" href="./play/word-forge/" aria-label="Play Word Forge preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/chroma-pour.png" width="96" height="96" loading="lazy" alt="Chroma Pour app icon">
-        <div>
+        <a class="thumb" href="./play/chroma-pour/" aria-label="Play Chroma Pour preview"><img src="banners/chroma-pour.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Chroma Pour cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/chroma-pour.png" width="64" height="64" loading="lazy" alt="Chroma Pour app icon">
+          <div>
           <h3>Chroma Pour</h3>
           <p class="genre">Liquid Sort</p>
           <p class="desc">Pour jewel-toned elixirs between glass flasks until each holds one color.</p>
           <a class="play-link" href="./play/chroma-pour/" aria-label="Play Chroma Pour preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/bolt-jam.png" width="96" height="96" loading="lazy" alt="Bolt Jam app icon">
-        <div>
+        <a class="thumb" href="./play/bolt-jam/" aria-label="Play Bolt Jam preview"><img src="banners/bolt-jam.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Bolt Jam cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/bolt-jam.png" width="64" height="64" loading="lazy" alt="Bolt Jam app icon">
+          <div>
           <h3>Bolt Jam</h3>
           <p class="genre">Unscrew Puzzle</p>
           <p class="desc">Unscrew colored bolts into matching toolboxes so acrylic plates swing free.</p>
           <a class="play-link" href="./play/bolt-jam/" aria-label="Play Bolt Jam preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/prism-pinball.png" width="96" height="96" loading="lazy" alt="Neon Vault app icon">
-        <div>
+        <a class="thumb" href="./play/prism-pinball/" aria-label="Play Neon Vault preview"><img src="banners/prism-pinball.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Neon Vault cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/prism-pinball.png" width="64" height="64" loading="lazy" alt="Neon Vault app icon">
+          <div>
           <h3>Neon Vault</h3>
           <p class="genre">Arcade Pinball</p>
           <p class="desc">Launch steel balls across glowing neon pinball tables with bumpers and ramps.</p>
           <a class="play-link" href="./play/prism-pinball/" aria-label="Play Neon Vault preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/valet-rush.png" width="96" height="96" loading="lazy" alt="Valet Rush app icon">
-        <div>
+        <a class="thumb" href="./play/valet-rush/" aria-label="Play Valet Rush preview"><img src="banners/valet-rush.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Valet Rush cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/valet-rush.png" width="64" height="64" loading="lazy" alt="Valet Rush app icon">
+          <div>
           <h3>Valet Rush</h3>
           <p class="genre">Parking Jam</p>
           <p class="desc">Tap cars and buses to drive them out of a crowded lot in the right order.</p>
           <a class="play-link" href="./play/valet-rush/" aria-label="Play Valet Rush preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       <article class="card">
-        <img src="icons/vault-2048.png" width="96" height="96" loading="lazy" alt="Vault 2048 app icon">
-        <div>
+        <a class="thumb" href="./play/vault-2048/" aria-label="Play Vault 2048 preview"><img src="banners/vault-2048.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Vault 2048 cover art"></a>
+        <div class="card-body">
+          <img class="icon" src="icons/vault-2048.png" width="64" height="64" loading="lazy" alt="Vault 2048 app icon">
+          <div>
           <h3>Vault 2048</h3>
           <p class="genre">Number Merge</p>
           <p class="desc">Drop crystal cubes into columns or swipe the classic 4&times;4 board to merge up to 4096.</p>
           <a class="play-link" href="./play/vault-2048/" aria-label="Play Vault 2048 preview">&#9654; Play Preview</a>
+          </div>
         </div>
       </article>
       </div>
