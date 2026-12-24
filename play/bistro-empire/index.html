@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3b2416">
+  <title>Bistro Empire</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="res res-cash" id="res-cash-box">
+        <span class="res-icon cash-icon">$</span>
+        <div class="res-col"><span class="res-value" id="res-cash">0</span><span class="res-rate" id="res-rate">$0/min</span></div>
+      </div>
+      <div class="venue-chip" id="venue-chip">
+        <b id="venue-name">Food Truck Plaza</b>
+        <small><span id="venue-progress">0/12 unlocked</span> &middot; <span class="star-txt">&#11088; <span id="star-count">0</span> <span id="star-mult">x1.0</span></span></small>
+        <div class="venue-bar"><div id="venue-bar-fill"></div></div>
+      </div>
+      <button class="icon-btn trophy-btn" id="btn-trophy" aria-label="Leagues and Daily Dinner Rush" title="Leagues &amp; Daily Dinner Rush"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></button>
+      <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound">&#128266;</button>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </header>
+
+    <!-- Rewarded boost strip -->
+    <section id="boost-strip" aria-label="Boosts">
+      <button class="boost-btn" id="btn-investor">
+        <span class="boost-icon boost-ico-cash"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 11v6"/><path d="M9.5 14h5"/></svg></span>
+        <span class="boost-text"><b>Investor</b><small id="investor-sub"><span class="ad-tag">Ad</span> 6 min cash</small></span>
+      </button>
+      <button class="boost-btn" id="btn-turbo">
+        <span class="boost-icon boost-ico-turbo"><svg class="ui-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg></span>
+        <span class="boost-text"><b id="turbo-title">2x Turbo</b><small id="turbo-sub"><span class="ad-tag">Ad</span> 3 min</small></span>
+      </button>
+      <button class="boost-btn" id="btn-vip">
+        <span class="boost-icon boost-ico-vip"><svg class="ui-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></span>
+        <span class="boost-text"><b id="vip-title">VIP Limo</b><small id="vip-sub"><span class="ad-tag">Ad</span> 3x tips 60s</small></span>
+      </button>
+    </section>
+
+    <!-- Restaurant floor -->
+    <section id="stage" aria-label="Restaurant floor">
+      <canvas id="game-canvas"></canvas>
+      <canvas id="overlay-canvas"></canvas>
+      <div id="carry-chip" class="hidden"><span id="carry-chip-text"></span></div>
+      <div id="boost-timers">
+        <div class="timer-pill turbo hidden" id="timer-turbo">&#9889; 2x TURBO <span id="timer-turbo-val">3:00</span></div>
+        <div class="timer-pill vip hidden" id="timer-vip">&#128663; VIP 3x <span id="timer-vip-val">60s</span></div>
+        <div class="timer-pill fever hidden" id="timer-fever">&#128293; FEVER x2</div>
+      </div>
+      <div id="hint">DRAG ANYWHERE TO MOVE YOUR CHEF</div>
+      <div id="toast-stack" aria-live="polite"></div>
+
+      <!-- Daily Dinner Rush HUD (60s UTC-seeded sprint) -->
+      <div id="rush-hud" class="hidden">
+        <div class="rush-top">
+          <div class="rush-title"><b>&#127869; Daily Dinner Rush <span id="rush-day"></span></b><small id="rush-mod"></small></div>
+          <button class="icon-btn" id="btn-rush-quit" aria-label="End rush early" title="End rush">&#10005;</button>
+        </div>
+        <div class="rush-stats">
+          <div class="rush-stat"><small>TIME</small><b id="rush-timer">60.0</b></div>
+          <div class="rush-stat"><small>SERVED</small><b id="rush-served">0</b></div>
+          <div class="rush-stat"><small>COMBO</small><b id="rush-combo">x1</b></div>
+          <div class="rush-stat"><small>SCORE</small><b id="rush-score">0</b></div>
+        </div>
+        <div class="rush-timebar"><div id="rush-timebar-fill"></div></div>
+        <div class="rush-target hidden" id="rush-target"></div>
+      </div>
+      <div id="rush-count" class="hidden">3</div>
+    </section>
+
+    <!-- Dedicated banner safe zone: always reserved, never overlaps game controls -->
+    <div id="banner-safe-zone" aria-label="Advertisement"></div>
+  </div>
+
+  <!-- Welcome back (offline earnings) -->
+  <div class="modal-backdrop hidden" id="offline-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+      <div class="modal-kicker">YOUR STAFF KEPT COOKING</div>
+      <h2 id="offline-title">Welcome Back, Chef!</h2>
+      <p class="modal-text" id="offline-time"></p>
+      <div class="big-reward"><span class="cash-icon big">$</span><span id="offline-amount">0</span></div>
+      <p class="modal-sub" id="offline-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-offline-double"><span class="ad-tag">Ad</span> Claim 2x Offline Earnings</button>
+        <button class="btn" id="btn-offline-claim">Collect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Investor suitcase offer -->
+  <div class="modal-backdrop hidden" id="investor-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="investor-title">
+      <div class="modal-kicker">INVESTOR SUITCASE</div>
+      <h2 id="investor-title">&#128188; An investor loves your food!</h2>
+      <p class="modal-text">Watch a short ad to receive <b>6 minutes</b> of restaurant revenue instantly.</p>
+      <div class="big-reward"><span class="cash-icon big">$</span><span id="investor-amount">0</span></div>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-investor-watch"><span class="ad-tag">Ad</span> Take the investment</button>
+        <button class="btn btn-ghost" id="btn-investor-close">No thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Next venue confirm -->
+  <div class="modal-backdrop hidden" id="venue-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="venue-title">
+      <div class="modal-kicker">OPEN NEXT VENUE</div>
+      <h2 id="venue-title">&#127942; Move to the next venue?</h2>
+      <p class="modal-text" id="venue-text"></p>
+      <div class="big-reward star-reward">&#11088; <span id="venue-stars">+1</span></div>
+      <p class="modal-sub" id="venue-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-gold" id="btn-venue-confirm">Open next venue!</button>
+        <button class="btn btn-ghost" id="btn-venue-cancel">Stay a little longer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="settings-row"><span>Sound effects</span><button class="btn btn-small" id="btn-settings-mute">On</button></div>
+      <div class="settings-row"><span>Privacy</span><button class="btn btn-small" id="btn-privacy">Privacy Preferences</button></div>
+      <div class="settings-row"><span>Progress</span><button class="btn btn-small btn-danger" id="btn-reset">Reset Save</button></div>
+      <p class="modal-sub">Bistro Empire MVP &middot; auto-saves every 5s</p>
+      <div class="modal-actions column">
+        <button class="btn" id="btn-settings-share">&#128228; Challenge a friend</button>
+        <button class="btn btn-primary" id="btn-settings-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset confirm -->
+  <div class="modal-backdrop hidden" id="reset-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>Reset all progress?</h2>
+      <p class="modal-text">This permanently deletes your restaurants, cash and Empire Stars.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-reset-confirm">Yes, delete everything</button>
+        <button class="btn" id="btn-reset-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Dinner Rush results -->
+  <div class="modal-backdrop hidden" id="rush-result-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rush-result-title">
+      <div class="modal-kicker" id="rush-result-kicker">DAILY DINNER RUSH</div>
+      <h2 id="rush-result-title">Dinner service over!</h2>
+      <div class="big-reward"><span id="rush-result-score">0</span><small class="rush-pts-label">pts</small></div>
+      <p class="modal-text" id="rush-result-detail"></p>
+      <p class="modal-sub" id="rush-result-sub"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-primary" id="btn-rush-share">&#128228; Challenge a friend</button>
+        <button class="btn" id="btn-rush-board">&#127942; Daily leaderboard &amp; attempts</button>
+        <button class="btn btn-ghost" id="btn-rush-back">Back to my restaurant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End rush early confirm -->
+  <div class="modal-backdrop hidden" id="rush-quit-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>End this dinner rush early?</h2>
+      <p class="modal-text">Your score so far will be submitted. This attempt is already used.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-rush-quit-yes">End &amp; submit</button>
+        <button class="btn" id="btn-rush-quit-no">Keep serving</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="renderer3d.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

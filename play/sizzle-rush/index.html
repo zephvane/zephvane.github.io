@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b0f0a">
+  <meta name="color-scheme" content="dark">
+  <title>Sizzle Rush</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="res res-cash" id="res-cash-box">
+        <span class="res-icon"><svg viewBox="0 0 32 32"><defs><linearGradient id="gCash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dffb0"/><stop offset="1" stop-color="#1faa55"/></linearGradient></defs><rect x="2" y="8" width="28" height="17" rx="3" fill="#157a3c"/><rect x="2" y="6" width="28" height="17" rx="3" fill="url(#gCash)" stroke="#0d5a2b" stroke-width="1.2"/><circle cx="16" cy="14.5" r="5" fill="#d9ffe6" opacity=".85"/><path d="M16 10.8v7.4M14 12.3h3.2a1.4 1.4 0 0 1 0 2.8h-2.4a1.4 1.4 0 0 0 0 2.8H18" stroke="#157a3c" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="6" cy="14.5" r="1.3" fill="#d9ffe6"/><circle cx="26" cy="14.5" r="1.3" fill="#d9ffe6"/></svg></span>
+        <div class="res-col"><span class="res-value" id="res-cash">0</span><span class="res-rate" id="res-rate">$0/min</span></div>
+      </div>
+      <div class="res res-stars" id="res-stars-box">
+        <span class="res-icon"><svg viewBox="0 0 32 32"><defs><linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset=".55" stop-color="#ffc93a"/><stop offset="1" stop-color="#f08a00"/></linearGradient></defs><path d="M16 2.6l4.1 8.5 9.3 1.3-6.8 6.5 1.7 9.3L16 23.7l-8.3 4.5 1.7-9.3-6.8-6.5 9.3-1.3z" fill="url(#gStar)" stroke="#a85a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 6.2l2.4 5.1-2.4 1.2z" fill="#fffbe0" opacity=".8"/></svg></span>
+        <div class="res-col"><span class="res-value" id="res-stars">0</span><span class="res-rate" id="res-mult">x1.00</span></div>
+      </div>
+      <button class="icon-btn trophy-btn" id="btn-trophy" aria-label="Leagues and Daily Kitchen Rush" title="Leagues &amp; Daily Kitchen Rush"><svg viewBox="0 0 32 32"><defs><linearGradient id="gTrophy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e8920a"/></linearGradient></defs><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="url(#gTrophy)" stroke="#8a4d00" stroke-width="1.3"/><path d="M9 7H5.5a3.5 3.5 0 0 0 4 5.6M23 7h3.5a3.5 3.5 0 0 1-4 5.6" fill="none" stroke="#f5b32a" stroke-width="1.8"/><rect x="14" y="18.5" width="4" height="5" fill="#d98a0c"/><rect x="10" y="23.5" width="12" height="4" rx="1.2" fill="#a8600a" stroke="#6e3c04" stroke-width="1"/><path d="M12 7.5v4" stroke="#fffbe0" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound"><svg viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z" fill="#ffe2b8" stroke="#6b3d1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.5 11a6.5 6.5 0 0 1 0 10M23.5 8a10.5 10.5 0 0 1 0 16" fill="none" stroke="#ffd25a" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 32 32"><path d="M13.6 3h4.8l.7 3.3 2.4 1 2.9-1.7 3.4 3.4-1.7 2.9 1 2.4 3.3.7v4.8l-3.3.7-1 2.4 1.7 2.9-3.4 3.4-2.9-1.7-2.4 1-.7 3.3h-4.8l-.7-3.3-2.4-1-2.9 1.7-3.4-3.4 1.7-2.9-1-2.4-3.3-.7v-4.8l3.3-.7 1-2.4-1.7-2.9 3.4-3.4 2.9 1.7 2.4-1z" fill="#e8d3bd" stroke="#6b4a30" stroke-width="1.2" stroke-linejoin="round"/><circle cx="16" cy="16.4" r="4.3" fill="#5a3822" stroke="#6b4a30" stroke-width="1"/></svg></button>
+    </header>
+
+    <!-- Venue strip: branch name, combo, fever -->
+    <section id="venue-strip">
+      <div class="venue-info">
+        <b id="venue-name"><span>Food Cart</span></b>
+        <small id="venue-sub">Orders served: 0</small>
+      </div>
+      <div class="combo-box" id="combo-box">
+        <span id="combo-text">COMBO x1</span>
+        <div class="combo-bar"><div id="combo-fill"></div></div>
+      </div>
+      <div class="fever-box" id="fever-box">
+        <span id="fever-text">FEVER</span>
+        <div class="fever-bar"><div id="fever-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Kitchen: dining seats + counter + stations -->
+    <section id="kitchen" aria-label="Kitchen">
+      <div id="kitchen-bg" aria-hidden="true"></div>
+      <div id="dining" aria-label="Dining seats"></div>
+      <div id="counter" aria-hidden="true"><span id="counter-label">ORDER UP! <svg viewBox="0 0 32 32"><path d="M6 24a10 10 0 0 1 20 0z" fill="#e8e8f0" stroke="#6a6a7a" stroke-width="1.3"/><rect x="4" y="24" width="24" height="3" rx="1.5" fill="#b8b8c8" stroke="#6a6a7a" stroke-width="1"/><circle cx="16" cy="12" r="2" fill="#f2b632" stroke="#8a5600" stroke-width="1"/><path d="M10 20a6 6 0 0 1 3-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+      <div id="stations" aria-label="Cooking stations"></div>
+      <div id="fx-layer" aria-hidden="true"></div>
+      <div id="kitchen-hint" class="kitchen-hint">Tap a station to cook &middot; tap a ready dish or the matching customer to serve</div>
+      <button id="vip-critic" class="hidden" aria-label="VIP Food Critic cash drop (watch ad)">
+        <span class="vip-icon"><img class="art" src="assets/vip-critic.png" alt=""></span>
+        <span class="vip-text"><b>VIP Critic</b><small><span class="ad-tag">Ad</span> cash drop</small></span>
+      </button>
+      <div id="toast-stack" aria-live="polite"></div>
+    </section>
+
+    <!-- Rewarded boost strip -->
+    <section id="boost-strip">
+      <button class="boost-btn" id="btn-speed">
+        <span class="boost-icon"><svg viewBox="0 0 32 32"><defs><linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7b0"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path d="M18.5 2L6 18h8l-2 12 13.5-17h-8.2z" fill="url(#gBolt)" stroke="#9a5a00" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+        <span class="boost-text"><b id="speed-title">2x Chef Speed</b><small id="speed-sub"><span class="ad-tag">Ad</span> 3 min</small></span>
+      </button>
+      <button class="boost-btn" id="btn-daily">
+        <span class="boost-icon"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3.5" fill="#fff6e6" stroke="#8a5600" stroke-width="1.3"/><path d="M4 9.5A3.5 3.5 0 0 1 7.5 6h17A3.5 3.5 0 0 1 28 9.5V13H4z" fill="#e8453c"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#c9a36a" stroke="#6e3c04" stroke-width=".8"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#c9a36a" stroke="#6e3c04" stroke-width=".8"/><path d="M16 24.5l-4.3-4.1a2.7 2.7 0 0 1 3.8-3.8l.5.5.5-.5a2.7 2.7 0 0 1 3.8 3.8z" fill="#ff5a4d"/></svg></span>
+        <span class="boost-text"><b>Daily Rush</b><small id="daily-sub">60s kitchen sprint</small></span>
+      </button>
+      <button class="boost-btn boost-branch" id="btn-branch-quick">
+        <span class="boost-icon"><svg viewBox="0 0 32 32"><path d="M4 12l2.5-7h19L28 12z" fill="#e8453c" stroke="#7a1a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.5 5h4l-1 7H6.5zM17 5h4l1 7h-5z" fill="#fff4e0"/><path d="M4 12c0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0" fill="#fff4e0" stroke="#7a1a14" stroke-width="1"/><rect x="6" y="14" width="20" height="14" fill="#f6d9a8" stroke="#7a4a1a" stroke-width="1.2"/><rect x="13" y="18" width="6" height="10" fill="#8a4d1e"/><rect x="8" y="17" width="3.5" height="4" fill="#7fd3ff" stroke="#7a4a1a" stroke-width=".8"/><rect x="20.5" y="17" width="3.5" height="4" fill="#7fd3ff" stroke="#7a4a1a" stroke-width=".8"/></svg></span>
+        <span class="boost-text"><b>New Branch</b><small id="branch-quick-sub">Earn more</small></span>
+      </button>
+    </section>
+
+    <!-- Panels -->
+    <main id="panel">
+      <section class="tab-panel" id="panel-stations" data-tab="stations">
+        <div class="panel-head"><span>Food Stations</span><small>Upgrade for value, speed &amp; slots</small></div>
+        <div id="station-list" class="card-list"></div>
+      </section>
+      <section class="tab-panel hidden" id="panel-staff" data-tab="staff">
+        <div class="panel-head"><span>Kitchen Staff</span><small>Automate cooking &amp; serving</small></div>
+        <div id="staff-list" class="card-list"></div>
+      </section>
+      <section class="tab-panel hidden" id="panel-expand" data-tab="expand">
+        <div class="panel-head"><span>Expand &amp; Branches</span><small>More seats, bigger empire</small></div>
+        <div id="expand-list" class="card-list"></div>
+      </section>
+    </main>
+
+    <nav id="tabs" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="stations"><span class="tab-icon"><svg viewBox="0 0 32 32"><path d="M10 3v9a3 3 0 0 0 6 0V3M13 3v26" fill="none" stroke="#ffe2b8" stroke-width="2.2" stroke-linecap="round"/><path d="M23 3c-3 2-3 9 0 11v15" fill="none" stroke="#ffd25a" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Stations</span><i class="badge hidden" id="badge-stations"></i></button>
+      <button class="tab-btn" data-tab="staff"><span class="tab-icon"><svg viewBox="0 0 32 32"><circle cx="12" cy="10" r="5" fill="#f1c39a" stroke="#7a4a2a" stroke-width="1.2"/><circle cx="22" cy="12" r="4" fill="#d9a57a" stroke="#7a4a2a" stroke-width="1.2"/><path d="M3 29c0-6 4-10 9-10s9 4 9 10z" fill="#ffffff" stroke="#8a7560" stroke-width="1.2"/><path d="M20 29c0-5 2-8 5-8s5 3 5 8z" fill="#2f2f3a" stroke="#15151c" stroke-width="1.2"/><path d="M8 4.5a4 4 0 0 1 8 0V7H8z" fill="#fff8ee" stroke="#8a7560" stroke-width="1"/></svg></span><span>Staff</span><i class="badge hidden" id="badge-staff"></i></button>
+      <button class="tab-btn" data-tab="expand"><span class="tab-icon"><svg viewBox="0 0 32 32"><path d="M4 12l2.5-7h19L28 12z" fill="#e8453c" stroke="#7a1a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.5 5h4l-1 7H6.5zM17 5h4l1 7h-5z" fill="#fff4e0"/><path d="M4 12c0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0" fill="#fff4e0" stroke="#7a1a14" stroke-width="1"/><rect x="6" y="14" width="20" height="14" fill="#f6d9a8" stroke="#7a4a1a" stroke-width="1.2"/><rect x="13" y="18" width="6" height="10" fill="#8a4d1e"/><rect x="8" y="17" width="3.5" height="4" fill="#7fd3ff" stroke="#7a4a1a" stroke-width=".8"/><rect x="20.5" y="17" width="3.5" height="4" fill="#7fd3ff" stroke="#7a4a1a" stroke-width=".8"/></svg></span><span>Expand</span><i class="badge hidden" id="badge-expand"></i></button>
+    </nav>
+
+    <!-- Dedicated banner safe zone: always reserved, never overlaps game controls -->
+    <div id="banner-safe-zone" aria-label="Advertisement"></div>
+  </div>
+
+  <!-- Welcome back (offline earnings) -->
+  <div class="modal-backdrop hidden" id="offline-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+      <div class="modal-kicker">THE KITCHEN KEPT COOKING</div>
+      <h2 id="offline-title">Welcome Back, Chef!</h2>
+      <p class="modal-text" id="offline-time"></p>
+      <div class="big-reward"><span><svg viewBox="0 0 32 32"><defs><linearGradient id="gCash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dffb0"/><stop offset="1" stop-color="#1faa55"/></linearGradient></defs><rect x="2" y="8" width="28" height="17" rx="3" fill="#157a3c"/><rect x="2" y="6" width="28" height="17" rx="3" fill="url(#gCash)" stroke="#0d5a2b" stroke-width="1.2"/><circle cx="16" cy="14.5" r="5" fill="#d9ffe6" opacity=".85"/><path d="M16 10.8v7.4M14 12.3h3.2a1.4 1.4 0 0 1 0 2.8h-2.4a1.4 1.4 0 0 0 0 2.8H18" stroke="#157a3c" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="6" cy="14.5" r="1.3" fill="#d9ffe6"/><circle cx="26" cy="14.5" r="1.3" fill="#d9ffe6"/></svg></span><span id="offline-amount">0</span></div>
+      <p class="modal-sub" id="offline-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-offline-double"><span class="ad-tag">Ad</span> Claim 2x Offline Earnings</button>
+        <button class="btn" id="btn-offline-claim">Collect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New branch (prestige) -->
+  <div class="modal-backdrop hidden" id="branch-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="branch-title">
+      <div class="modal-kicker">OPEN NEW BRANCH</div>
+      <h2 id="branch-title">Expand the Empire?</h2>
+      <p class="modal-text" id="branch-text"></p>
+      <div class="big-reward stars"><span><svg viewBox="0 0 32 32"><defs><linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset=".55" stop-color="#ffc93a"/><stop offset="1" stop-color="#f08a00"/></linearGradient></defs><path d="M16 2.6l4.1 8.5 9.3 1.3-6.8 6.5 1.7 9.3L16 23.7l-8.3 4.5 1.7-9.3-6.8-6.5 9.3-1.3z" fill="url(#gStar)" stroke="#a85a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 6.2l2.4 5.1-2.4 1.2z" fill="#fffbe0" opacity=".8"/></svg></span><span id="branch-gain">0</span></div>
+      <p class="modal-sub" id="branch-gain-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-branch-bonus"><span class="ad-tag">Ad</span> Open with +25% Michelin Stars</button>
+        <button class="btn btn-primary" id="btn-branch-confirm">Open New Branch</button>
+        <button class="btn btn-ghost" id="btn-branch-cancel">Keep cooking here</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="settings-row"><span>Sound effects</span><button class="btn btn-small" id="btn-settings-mute">On</button></div>
+      <div class="settings-row"><span>Screen shake</span><button class="btn btn-small" id="btn-settings-shake">On</button></div>
+      <div class="settings-row"><span>Privacy</span><button class="btn btn-small" id="btn-privacy">Privacy Preferences</button></div>
+      <div class="settings-row"><span>Progress</span><button class="btn btn-small btn-danger" id="btn-reset">Reset Save</button></div>
+      <p class="modal-sub" id="settings-info">Sizzle Rush MVP &middot; auto-saves every 5s</p>
+      <div class="modal-actions"><button class="btn btn-primary" id="btn-settings-close">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Reset confirm -->
+  <div class="modal-backdrop hidden" id="reset-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>Reset all progress?</h2>
+      <p class="modal-text">This permanently deletes your restaurant, staff, Michelin Stars and branches.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-reset-confirm">Yes, delete everything</button>
+        <button class="btn" id="btn-reset-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Kitchen Rush (UTC-seeded 60s sprint). Stops above the 56px banner safe zone. -->
+  <div id="rush-overlay" class="rush-overlay hidden" role="dialog" aria-modal="true" aria-label="Daily Kitchen Rush">
+    <div class="rush-top">
+      <div class="rush-title"><b><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3.5" fill="#fff6e6" stroke="#8a5600" stroke-width="1.3"/><path d="M4 9.5A3.5 3.5 0 0 1 7.5 6h17A3.5 3.5 0 0 1 28 9.5V13H4z" fill="#e8453c"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#c9a36a" stroke="#6e3c04" stroke-width=".8"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#c9a36a" stroke="#6e3c04" stroke-width=".8"/><path d="M16 24.5l-4.3-4.1a2.7 2.7 0 0 1 3.8-3.8l.5.5.5-.5a2.7 2.7 0 0 1 3.8 3.8z" fill="#ff5a4d"/></svg> Daily Kitchen Rush <span id="rush-day"></span></b><small id="rush-mod"></small></div>
+      <button class="icon-btn" id="btn-rush-quit" aria-label="End rush early" title="End rush">&#10005;</button>
+    </div>
+    <div class="rush-stats">
+      <div class="rush-stat"><small>TIME</small><b id="rush-timer">60.0</b></div>
+      <div class="rush-stat"><small>SERVED</small><b id="rush-served">0</b></div>
+      <div class="rush-stat"><small>SCORE</small><b id="rush-score">0</b></div>
+    </div>
+    <div class="rush-timebar"><div id="rush-timebar-fill"></div></div>
+    <div class="rush-area" id="rush-area">
+      <div id="rush-dining"></div>
+      <div class="rush-counter"><span id="rush-combo">COMBO x1</span><span id="rush-fever">FEVER 0%</span></div>
+      <div id="rush-stations"></div>
+      <div id="rush-fx" aria-hidden="true"></div>
+      <div class="rush-target hidden" id="rush-target"></div>
+      <div class="rush-hint" id="rush-hint">Fair mode: same menu &amp; customers for everyone today</div>
+      <div class="rush-count hidden" id="rush-count">3</div>
+    </div>
+  </div>
+
+  <!-- Daily Kitchen Rush results -->
+  <div class="modal-backdrop hidden" id="rush-result-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rush-result-title">
+      <div class="modal-kicker" id="rush-result-kicker">DAILY KITCHEN RUSH</div>
+      <h2 id="rush-result-title">Time's up!</h2>
+      <div class="big-reward"><span id="rush-result-score">0</span><small class="rush-pts-label">pts</small></div>
+      <p class="modal-text" id="rush-result-detail"></p>
+      <p class="modal-sub" id="rush-result-sub"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-primary" id="btn-rush-share"><svg viewBox="0 0 32 32"><circle cx="8" cy="16" r="4" fill="#7fd3ff" stroke="#1c5a80" stroke-width="1.2"/><circle cx="24" cy="7" r="4" fill="#7fd3ff" stroke="#1c5a80" stroke-width="1.2"/><circle cx="24" cy="25" r="4" fill="#7fd3ff" stroke="#1c5a80" stroke-width="1.2"/><path d="M11.5 14l9-5.5M11.5 18l9 5.5" stroke="#cfeeff" stroke-width="2"/></svg> Challenge a friend</button>
+        <button class="btn" id="btn-rush-board"><svg viewBox="0 0 32 32"><defs><linearGradient id="gTrophy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e8920a"/></linearGradient></defs><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="url(#gTrophy)" stroke="#8a4d00" stroke-width="1.3"/><path d="M9 7H5.5a3.5 3.5 0 0 0 4 5.6M23 7h3.5a3.5 3.5 0 0 1-4 5.6" fill="none" stroke="#f5b32a" stroke-width="1.8"/><rect x="14" y="18.5" width="4" height="5" fill="#d98a0c"/><rect x="10" y="23.5" width="12" height="4" rx="1.2" fill="#a8600a" stroke="#6e3c04" stroke-width="1"/><path d="M12 7.5v4" stroke="#fffbe0" stroke-width="1.6" stroke-linecap="round"/></svg> Daily leaderboard &amp; attempts</button>
+        <button class="btn btn-ghost" id="btn-rush-back">Back to my kitchen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End rush early confirm -->
+  <div class="modal-backdrop hidden" id="rush-quit-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>End this rush early?</h2>
+      <p class="modal-text">Your score so far will be submitted. This attempt is already used.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-rush-quit-yes">End &amp; submit</button>
+        <button class="btn" id="btn-rush-quit-no">Keep cooking</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Brick Nova — Neon Brick Breaker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23090b1c' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23ff3fd0'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffd23f'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%2339ff9a'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" aria-label="Menu">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="pill coin-pill" id="coin-pill" title="Nova Coins">
+          <span class="coin-ico" aria-hidden="true"></span>
+          <span id="coin-count">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="score-row"><span id="score-value">0</span></div>
+        <div class="sub-score-row">
+          <span class="best-label">BEST <strong id="best-value">0</strong></span>
+          <span id="speed-badge" class="speed-badge">×1</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-trophy" class="icon-btn trophy-btn" aria-label="Weekly League and Daily Blitz">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-skins" class="icon-btn" aria-label="Ball Skins">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="2"/></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="status-bar" aria-label="Stage status">
+      <span id="mode-pill" class="mode-pill">STAGE 1</span>
+      <span id="turn-label" class="turn-label">TURN 1</span>
+      <span id="balls-label" class="balls-label">● ×3 BALLS</span>
+      <span id="boss-pill" class="boss-pill hidden">BOSS</span>
+      <span id="streak-pill" class="streak-pill">STREAK 1</span>
+    </section>
+
+    <div id="play-row">
+      <main id="stage">
+        <canvas id="game-canvas" aria-label="Brick Nova neon breaker arena"></canvas>
+        <div id="toast" class="toast hidden"></div>
+        <div id="flight-controls" class="flight-controls hidden">
+          <button id="btn-speed" class="flight-btn">▶▶ ×2</button>
+          <button id="btn-recall" class="flight-btn recall">⤓ RECALL</button>
+        </div>
+      </main>
+
+      <aside class="side-panel" aria-label="Wave, balls, boosters and skins">
+        <div class="side-score">
+          <span class="side-lbl">SCORE</span>
+          <strong id="side-score">0</strong>
+          <span class="side-sub">BEST <b id="side-best">0</b></span>
+        </div>
+        <div class="side-card side-stats">
+          <div><span class="side-lbl" id="side-wave-lbl">STAGE</span><strong id="side-wave">1</strong></div>
+          <div><span class="side-lbl">TURN</span><strong id="side-turn">1</strong></div>
+          <div><span class="side-lbl">BALLS</span><strong id="side-balls">3</strong></div>
+          <div><span class="side-lbl">BRICKS</span><strong id="side-bricks">0</strong></div>
+        </div>
+        <div class="side-card">
+          <span class="side-lbl">BOOSTERS (REWARDED)</span>
+          <div class="rail-boosters" id="rail-boosters"></div>
+        </div>
+        <div class="side-card">
+          <span class="side-lbl">BALL SKINS</span>
+          <div class="skin-row" id="skin-row"></div>
+        </div>
+      </aside>
+    </div>
+
+    <nav id="boosters" aria-label="Boosters">
+      <button id="btn-extra-balls" class="booster" data-boost="extra">
+        <span class="b-ico">◉</span>
+        <span class="b-meta"><span class="b-name">+15 Balls</span><span class="b-cost">▶ AD</span></span>
+      </button>
+      <button id="btn-laser-sweep" class="booster" data-boost="sweep">
+        <span class="b-ico laser">═</span>
+        <span class="b-meta"><span class="b-name">Laser Sweep</span><span class="b-cost">▶ AD</span></span>
+      </button>
+      <button id="btn-skins-2" class="booster" data-boost="skins">
+        <span class="b-ico skin">✦</span>
+        <span class="b-meta"><span class="b-name">Ball Skins</span><span class="b-cost" id="skin-name-short">PLASMA</span></span>
+      </button>
+    </nav>
+
+    <footer id="banner-container" aria-label="Advertisement">
+      <div id="banner-placeholder">
+        <span class="ad-tag">AD</span>
+        <span class="ad-copy">AdMob Test Banner · 320×50</span>
+      </div>
+    </footer>
+
+    <div id="home-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="card home-card">
+        <div class="crest-badge" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="12" fill="#0b0f2a" stroke="#00f0ff" stroke-width="2.5"/><rect x="10" y="10" width="10" height="10" rx="2" fill="#ff3fd0"/><rect x="22" y="10" width="10" height="10" rx="2" fill="#ffd23f"/><rect x="34" y="10" width="10" height="10" rx="2" fill="#39ff9a"/><rect x="10" y="22" width="10" height="10" rx="2" fill="#25e0ff"/><polygon points="34,22 44,22 44,32" fill="#ff7a59"/><circle cx="27" cy="41" r="5" fill="#fff"/></svg>
+        </div>
+        <h1 id="home-title" class="game-title">BRICK NOVA</h1>
+        <p class="game-subtitle">Deep-Space Neon Swipe Brick Breaker</p>
+        <div class="home-stats">
+          <div class="stat-box"><span class="stat-lbl">STAGE</span><strong id="home-stage">1</strong></div>
+          <div class="stat-box"><span class="stat-lbl">BEST WAVE</span><strong id="home-wave">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">STREAK</span><strong id="home-streak">1</strong></div>
+        </div>
+        <button id="btn-play" class="btn btn-neon btn-lg">Play Stages · <span id="home-stage-btn">Stage 1</span></button>
+        <button id="btn-play-endless" class="btn btn-magenta">Endless Survival</button>
+        <button id="btn-home-daily" class="btn btn-dark">Daily Blitz Challenge</button>
+        <div class="btn-row">
+          <button id="btn-home-skins" class="btn btn-dark">Ball Skins</button>
+          <button id="btn-home-league" class="btn btn-dark">Weekly League</button>
+        </div>
+        <div class="streak-week" id="streak-week" aria-label="7-day streak"></div>
+      </div>
+    </div>
+
+    <div id="stages-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="stages-title">
+      <div class="card">
+        <div class="modal-head"><h2 id="stages-title">Stages</h2><button id="btn-stages-close" class="icon-btn sm" aria-label="Close">✕</button></div>
+        <div id="stages-grid" class="stages-grid"></div>
+        <div class="btn-row"><button id="btn-stages-prev" class="btn btn-dark">◀ Prev</button><button id="btn-stages-next" class="btn btn-dark">Next ▶</button></div>
+      </div>
+    </div>
+
+    <div id="skins-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="skins-title">
+      <div class="card">
+        <div class="modal-head"><h2 id="skins-title">Ball Skins</h2><button id="btn-skins-close" class="icon-btn sm" aria-label="Close">✕</button></div>
+        <p class="modal-desc">Unlock luminous plasma skins with Nova Coins earned from stages, Endless waves and Daily Blitz.</p>
+        <div id="skins-list" class="skins-list"></div>
+      </div>
+    </div>
+
+    <div id="clear-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+      <div class="card">
+        <div class="go-eyebrow" id="clear-eyebrow">STAGE CLEARED</div>
+        <h2 id="clear-title">Nova Cleared!</h2>
+        <div class="go-score-big" id="clear-score">0</div>
+        <div class="go-coins-box">
+          <span>Earned <strong id="clear-coins">+0</strong> Nova Coins</span>
+          <button id="btn-double-coins" class="btn btn-sm btn-gold">▶ 2× Coins (Ad)</button>
+        </div>
+        <button id="btn-next-stage" class="btn btn-neon btn-lg">Next Stage ▶</button>
+        <button id="btn-clear-home" class="btn btn-ghost">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="game-over-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+      <div class="card go-card">
+        <div class="go-eyebrow" id="go-mode-label">BREACH</div>
+        <h2 id="go-title">Bricks Reached the Floor!</h2>
+        <div class="go-score-big" id="go-score">0</div>
+        <div class="go-sub" id="go-sub">Best: 0</div>
+        <div class="go-coins-box">
+          <span>Earned <strong id="go-coins-earned">+0</strong> Nova Coins</span>
+          <button id="btn-double-coins-go" class="btn btn-sm btn-gold">▶ 2× Coins (Ad)</button>
+        </div>
+        <button id="btn-revive" class="btn btn-magenta btn-lg">▶ Second Chance Revive (Ad)<span class="btn-sub">Clears the bottom 3 rows · once per run</span></button>
+        <button id="btn-daily-retry" class="btn btn-magenta btn-lg hidden">▶ Daily Blitz Retry (Ad)<span class="btn-sub">One more attempt at today's board</span></button>
+        <button id="btn-play-again" class="btn btn-neon">Play Again</button>
+        <div class="btn-row">
+          <button id="btn-go-share" class="btn btn-dark">Challenge a Friend</button>
+          <button id="btn-go-league" class="btn btn-dark">League</button>
+        </div>
+        <button id="btn-go-home" class="btn btn-ghost">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card settings-card">
+        <div class="modal-head"><h2 id="settings-title">Settings</h2><button id="btn-settings-close" class="icon-btn sm" aria-label="Close">✕</button></div>
+        <div class="setting-row"><span>Sound Effects</span><button id="toggle-sound" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Haptic Vibration</span><button id="toggle-haptics" class="toggle on" aria-pressed="true">ON</button></div>
+        <p class="modal-desc">Drag anywhere on the arena to aim — the dotted line previews wall and brick bounces. Release to fire. While balls fly, use ×2/×3 speed or Recall.</p>
+        <button id="btn-restart" class="btn btn-dark">Restart Current Stage / Run</button>
+        <button id="btn-stages" class="btn btn-dark">Stage Select</button>
+        <button id="btn-privacy" class="btn btn-dark">Privacy &amp; Ad Consent (UMP)</button>
+      </div>
+    </div>
+
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <h2 id="consent-title">Privacy &amp; Ad Preferences</h2>
+        <p class="modal-desc">Brick Nova is free to play and supported by Google AdMob. Choose how ads are shown to you. You can change this anytime in Settings.</p>
+        <button id="btn-consent-all" class="btn btn-gold" data-consent="all">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn btn-dark" data-consent="non_personalized">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Cancel</button>
+      </div>
+    </div>
+
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top">
+          <span class="ad-tag">TEST AD</span>
+          <span id="sim-ad-type">Rewarded Video</span>
+          <span id="sim-ad-timer" class="sim-timer">3</span>
+        </div>
+        <div class="sim-ad-visual">
+          <div class="sim-gem">◉</div>
+          <div class="sim-ad-title">Google AdMob Test Creative</div>
+          <div id="sim-ad-reward" class="sim-ad-reward">Reward</div>
+        </div>
+        <div class="progress-track"><div id="sim-ad-bar" class="progress-fill"></div></div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ad-manager.js"></script>
+  <script src="audio.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="physics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

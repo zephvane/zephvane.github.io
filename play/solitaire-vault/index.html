@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d2a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Solitaire Vault</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='4' fill='%23fbf6ea' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M16 8l3 6 6-3-2 9H9l-2-9 6 3z' fill='%23c9a24a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app" data-theme="emerald">
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" aria-label="Menu">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="pill coin-pill" title="Vault Coins"><span class="coin-ico" aria-hidden="true"></span><span id="coin-count">0</span></div>
+      </div>
+      <div class="hud-center">
+        <div class="level-row"><span id="mode-label">KLONDIKE</span></div>
+        <div class="sub-score-row"><span id="deal-label" class="best-label">WINNING DEAL</span></div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-trophy" class="icon-btn trophy-btn" aria-label="Weekly League and Daily Deal">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="stats-bar" aria-label="Game stats">
+      <div class="stat"><span class="stat-lbl">SCORE</span><strong id="st-score">0</strong></div>
+      <div class="stat"><span class="stat-lbl">TIME</span><strong id="st-time">0:00</strong></div>
+      <div class="stat"><span class="stat-lbl">MOVES</span><strong id="st-moves">0</strong></div>
+      <div class="stat"><span class="stat-lbl" id="st-extra-lbl">STREAK</span><strong id="st-extra">0</strong></div>
+    </section>
+
+    <main id="play-row">
+      <aside id="side-hud" class="side-panel" aria-label="Vault status">
+        <div class="side-card"><span class="side-lbl">MODE</span><strong id="side-mode">Klondike</strong></div>
+        <div class="side-card"><span class="side-lbl">SCORE</span><strong id="side-score">0</strong></div>
+        <div class="side-card"><span class="side-lbl">TIME</span><strong id="side-time">0:00</strong></div>
+        <div class="side-card"><span class="side-lbl">MOVES</span><strong id="side-moves">0</strong></div>
+        <div class="side-card"><span class="side-lbl">WIN STREAK</span><strong id="side-streak">0</strong></div>
+        <div class="side-card"><span class="side-lbl">BEST TIME</span><strong id="side-best">—</strong></div>
+      </aside>
+
+      <section id="stage">
+        <canvas id="game-canvas" aria-label="Solitaire Vault card table"></canvas>
+        <button id="btn-autocomplete" class="btn btn-gold hidden">Auto-Complete ✨</button>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <aside id="booster-rail" class="side-panel" aria-label="Controls"></aside>
+    </main>
+
+    <nav id="boosters" aria-label="Controls">
+      <button class="booster" data-act="undo"><span class="b-ico undo-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span><span class="b-meta"><span class="b-name">Undo</span><span class="b-cost" data-cost="undo">Free</span></span></button>
+      <button class="booster" data-act="hint"><span class="b-ico hint-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.1 1 1.8V16h5v-.3c.1-.7.4-1.3 1-1.8A6 6 0 0 0 12 3z"/></svg></span><span class="b-meta"><span class="b-name">Hint</span><span class="b-cost free" data-cost="hint">2 free</span></span></button>
+      <button class="booster" data-act="wild"><span class="b-ico wild-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.3 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="b-meta"><span class="b-name">Wild</span><span class="b-cost" data-cost="wild">TriPeaks</span></span></button>
+      <button class="booster" data-act="new"><span class="b-ico new-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v13"/></svg></span><span class="b-meta"><span class="b-name">New Deal</span><span class="b-cost" data-cost="new">Fresh</span></span></button>
+    </nav>
+
+    <footer id="banner-container" aria-label="Advertisement">
+      <div id="banner-placeholder"><span class="ad-tag">AD</span><span class="ad-copy">AdMob Test Banner · 320×50</span></div>
+    </footer>
+
+    <!-- Home -->
+    <div id="home-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="card home-card">
+        <div class="crest-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60"><rect x="12" y="4" width="40" height="56" rx="7" fill="#fbf6ea" stroke="#d4af52" stroke-width="3"/><path d="M20 30l4-10 8 7 8-7 4 10z" fill="#c9a24a" stroke="#8a6520" stroke-width="1.5" stroke-linejoin="round"/><rect x="20" y="31" width="24" height="4" rx="1" fill="#a87f2a"/><path d="M32 40c3 3 5 4.5 5 7a5 5 0 0 1-10 0c0-2.5 2-4 5-7z" fill="#b3122e"/></svg>
+        </div>
+        <h1 id="home-title" class="game-title">SOLITAIRE VAULT</h1>
+        <p class="game-subtitle">Royal Klondike &amp; TriPeaks Streak Rush</p>
+        <div class="home-stats">
+          <div class="stat-box"><span class="stat-lbl">WINS</span><strong id="home-wins">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">WIN STREAK</span><strong id="home-streak">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">BEST TIME</span><strong id="home-best">—</strong></div>
+        </div>
+        <button id="btn-play" class="btn btn-gold btn-lg">Play Klondike</button>
+        <button id="btn-play-tripeaks" class="btn btn-ruby btn-lg">TriPeaks Streak Rush</button>
+        <button id="btn-home-daily" class="btn btn-emerald">Daily Deal &amp; Crown Calendar</button>
+        <div class="btn-row">
+          <button id="btn-home-league" class="btn btn-dark">Weekly League</button>
+          <button id="btn-home-friends" class="btn btn-dark">Challenge Friend</button>
+        </div>
+        <button id="btn-home-themes" class="btn btn-ghost">Table Themes</button>
+      </div>
+    </div>
+
+    <!-- Win -->
+    <div id="win-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="card win-card">
+        <div class="go-eyebrow" id="win-eyebrow">VAULT OPENED</div>
+        <h2 id="win-title">You Win!</h2>
+        <div class="go-score-big" id="win-score">0</div>
+        <div class="go-sub" id="win-sub">0:00 · 0 moves</div>
+        <div class="crown-calendar" id="crown-calendar" aria-label="7-day Crown Calendar"></div>
+        <div class="go-coins-box">
+          <span>Earned <strong id="win-coins">+0</strong> Vault Coins</span>
+          <button id="btn-double-coins" class="btn btn-sm btn-gold">▶ 2× Coins (Ad)</button>
+        </div>
+        <button id="btn-next-deal" class="btn btn-emerald btn-lg">Next Deal</button>
+        <div class="btn-row">
+          <button id="btn-win-share" class="btn btn-dark">Share Challenge</button>
+          <button id="btn-win-league" class="btn btn-dark">League</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TriPeaks stuck / loss -->
+    <div id="lose-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+      <div class="card">
+        <div class="go-eyebrow">NO MORE MOVES</div>
+        <h2 id="lose-title">Streak Broken</h2>
+        <div class="go-score-big" id="lose-score">0</div>
+        <div class="go-sub" id="lose-sub">0 cards left</div>
+        <button id="btn-rescue" class="btn btn-gold">▶ Deal Rescue: +5 Cards (Ad)</button>
+        <button id="btn-daily-retry" class="btn btn-gold hidden">▶ Daily Deal Retry (Ad)</button>
+        <button id="btn-lose-retry" class="btn btn-emerald">Try Again</button>
+        <button id="btn-lose-home" class="btn btn-dark">Menu</button>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card">
+        <div class="modal-head"><h2 id="settings-title">Settings</h2><button id="btn-settings-close" class="icon-btn sm" aria-label="Close">✕</button></div>
+        <div class="setting-row"><span>Sound Effects</span><button id="toggle-sound" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Haptic Vibration</span><button id="toggle-haptics" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Klondike Draw</span><div class="seg"><button id="opt-draw1" class="seg-btn on">Draw 1</button><button id="opt-draw3" class="seg-btn">Draw 3</button></div></div>
+        <div class="setting-row"><span>Scoring</span><div class="seg"><button id="opt-standard" class="seg-btn on">Standard</button><button id="opt-vegas" class="seg-btn">Vegas</button></div></div>
+        <div class="setting-row"><span>Winning Deals (solvable)</span><button id="toggle-winning" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Left-Handed (stock right)</span><button id="toggle-lefty" class="toggle" aria-pressed="false">OFF</button></div>
+        <button id="btn-themes" class="btn btn-gold">Table Themes</button>
+        <button id="btn-restart" class="btn btn-dark">Restart This Deal</button>
+        <button id="btn-privacy" class="btn btn-dark">Privacy &amp; Ad Consent (UMP)</button>
+      </div>
+    </div>
+
+    <!-- Themes -->
+    <div id="themes-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="themes-title">
+      <div class="card">
+        <div class="modal-head"><h2 id="themes-title">Table Themes</h2><button id="btn-themes-close" class="icon-btn sm" aria-label="Close">✕</button></div>
+        <p class="modal-desc">Unlock royal felts with Vault Coins.</p>
+        <div id="theme-list" class="theme-list"></div>
+      </div>
+    </div>
+
+    <!-- UMP Consent -->
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <h2 id="consent-title">Privacy &amp; Ad Preferences</h2>
+        <p class="modal-desc">Solitaire Vault is free to play and supported by Google AdMob. Choose how ads are shown to you. You can change this anytime in Settings.</p>
+        <button id="btn-consent-all" class="btn btn-gold">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn btn-dark">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Cancel</button>
+      </div>
+    </div>
+
+    <!-- 3-Second Browser Ad Simulator -->
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top"><span class="ad-tag">TEST AD</span><span id="sim-ad-type">Rewarded Video</span><span id="sim-ad-timer" class="sim-timer">3</span></div>
+        <div class="sim-ad-visual"><div class="sim-gem">♛</div><div class="sim-ad-title">Google AdMob Test Creative</div><div id="sim-ad-reward" class="sim-ad-reward">Reward</div></div>
+        <div class="progress-track"><div id="sim-ad-bar" class="progress-fill"></div></div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ad-manager.js"></script>
+  <script src="audio.js"></script>
+  <script src="solitaire-engine.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

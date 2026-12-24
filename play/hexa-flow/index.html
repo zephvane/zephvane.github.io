@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3a2218">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Hexa Flow</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='%23ff7a66' stroke='%23a8402f' stroke-width='2'/%3E%3Cpolygon points='16,8 23,12 23,20 16,24 9,20 9,12' fill='%232ec4b6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" aria-label="Menu">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="pill coin-pill" id="coin-pill" title="Honey Coins">
+          <span class="coin-ico" aria-hidden="true"></span>
+          <span id="coin-count">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="level-row"><span id="level-label">STAGE 1</span></div>
+        <div class="sub-score-row">
+          <span class="best-label" id="shape-label">CLASSIC RING</span>
+          <span id="combo-badge" class="combo-badge hidden">COMBO ×2</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="pill star-pill" title="Score"><span class="star-ico" aria-hidden="true">⬡</span><span id="score-count">0</span></div>
+        <button id="btn-trophy" class="icon-btn trophy-btn" aria-label="Weekly League and Daily Honeycomb">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="progress-bar" aria-label="Stage goal progress">
+      <div class="prog-row">
+        <span id="mode-pill" class="mode-pill">STAGE</span>
+        <span id="goal-label">Cleared 0 / 30</span>
+        <span id="streak-pill" class="streak-pill">Day Streak 1/7</span>
+      </div>
+      <div class="bars">
+        <div class="progress-track level-track" title="Stage goal"><div id="goal-fill" class="progress-fill jade"></div></div>
+        <div class="progress-track combo-track" title="Day streak"><div id="streak-fill" class="progress-fill gold"></div></div>
+      </div>
+    </section>
+
+    <main id="play-row">
+      <section id="stage">
+        <canvas id="game-canvas" aria-label="Hexa Flow isometric honeycomb board"></canvas>
+        <div id="hint-banner" class="bomb-banner hidden">
+          <span id="hint-text">Tap a stack to smash it</span>
+          <button id="btn-cancel-hint" class="mini-btn">Cancel</button>
+        </div>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <aside id="booster-rail" class="side-panel" aria-label="Goal, 3-stack tray and boosters">
+        <div class="side-stats">
+          <div class="side-card"><span class="side-lbl">STAGE</span><strong id="side-level">1</strong></div>
+          <div class="side-card"><span class="side-lbl">CLEARED</span><strong id="side-cleared">0/30</strong></div>
+          <div class="side-card"><span class="side-lbl">SCORE</span><strong id="side-score">0</strong></div>
+          <div class="side-card"><span class="side-lbl">COMBO</span><strong id="side-combo">×1</strong></div>
+        </div>
+        <div id="side-goal" class="side-goal"><div class="side-goal-row"><span>GOAL PROGRESS</span><strong id="side-goal-pct">0%</strong></div><div class="progress-track"><div id="side-goal-fill" class="progress-fill jade"></div></div></div>
+        <div id="side-bench" class="side-bench" aria-label="3-stack tray"></div>
+        <div class="rail-boosters" id="rail-boosters"></div>
+      </aside>
+    </main>
+
+    <nav id="boosters" aria-label="Honeycomb Boosters">
+      <button class="booster" data-boost="hammer">
+        <span class="b-ico hammer-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3l7 7-3 3-7-7z"/><path d="M12.5 8.5L4 17a1.8 1.8 0 0 0 2.5 2.5l8.5-8.5"/></svg></span>
+        <span class="b-meta"><span class="b-name">Hammer</span><span class="b-cost" data-cost="hammer">▶ Ad</span></span>
+      </button>
+      <button class="booster" data-boost="swap">
+        <span class="b-ico swap-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span>
+        <span class="b-meta"><span class="b-name">Swap</span><span class="b-cost" data-cost="swap">▶ Ad</span></span>
+      </button>
+      <button class="booster" data-boost="refresh">
+        <span class="b-ico refresh-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+        <span class="b-meta"><span class="b-name">Refresh</span><span class="b-cost" data-cost="refresh">▶ Ad</span></span>
+      </button>
+    </nav>
+
+    <!-- Isolated 56px Bottom Banner Safe Zone -->
+    <footer id="banner-container" aria-label="Advertisement">
+      <div id="banner-placeholder">
+        <span class="ad-tag">AD</span>
+        <span class="ad-copy">AdMob Test Banner · 320×50</span>
+      </div>
+    </footer>
+
+    <!-- Home / Menu -->
+    <div id="home-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="card home-card">
+        <div class="crest-badge" aria-hidden="true"><svg viewBox="0 0 64 64" width="62" height="62"><polygon points="32,3 50,13 50,31 32,41 14,31 14,13" fill="#ff7a66" stroke="#a8402f" stroke-width="2.5"/><polygon points="32,9 45,16 45,29 32,36 19,29 19,16" fill="#ffb199"/><polygon points="17,30 31,38 31,56 17,64 3,56 3,38" fill="#2ec4b6" stroke="#116b62" stroke-width="2.5"/><polygon points="47,30 61,38 61,56 47,64 33,56 33,38" fill="#f2c23a" stroke="#9a6c16" stroke-width="2.5"/></svg></div>
+        <h1 id="home-title" class="game-title">HEXA FLOW</h1>
+        <p class="game-subtitle">Isometric Honeycomb · Stack &amp; Merge Puzzle</p>
+        <div class="home-stats">
+          <div class="stat-box"><span class="stat-lbl">STAGE</span><strong id="home-level">1</strong></div>
+          <div class="stat-box"><span class="stat-lbl">COINS</span><strong id="home-coins">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">STREAK</span><strong id="home-streak">1/7</strong></div>
+        </div>
+        <button id="btn-play" class="btn btn-gold btn-lg">Play Stage 1</button>
+        <div class="btn-row">
+          <button id="btn-home-daily" class="btn btn-jade">Daily Honeycomb</button>
+          <button id="btn-home-zen" class="btn btn-jade">Endless Zen</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-home-howto" class="btn btn-dark">How to Play</button>
+          <button id="btn-home-league" class="btn btn-dark">Weekly League</button>
+        </div>
+        <button id="btn-home-friends" class="btn btn-dark">Challenge a Friend</button>
+      </div>
+    </div>
+
+    <!-- Stage Complete -->
+    <div id="win-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="card win-card">
+        <div class="go-eyebrow" id="win-eyebrow">HONEYCOMB CLEARED</div>
+        <h2 id="win-title">Stage Complete!</h2>
+        <div class="win-stars" id="win-stars"><span>★</span><span>★</span><span>★</span></div>
+        <div class="go-score-big" id="win-score">0</div>
+        <div class="go-sub" id="win-sub">0 Moves</div>
+        <div class="go-coins-box">
+          <span>Earned <strong id="win-coins">+0</strong> Coins</span>
+          <button id="btn-double-coins" class="btn btn-sm btn-gold">▶ 2× Coins (Ad)</button>
+        </div>
+        <button id="btn-next-level" class="btn btn-jade btn-lg">Next Stage</button>
+        <div class="btn-row">
+          <button id="btn-win-share" class="btn btn-dark">Share Challenge</button>
+          <button id="btn-win-league" class="btn btn-dark">League</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Board Full -->
+    <div id="lose-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+      <div class="card lose-card">
+        <div class="go-eyebrow" id="lose-eyebrow">HONEYCOMB FULL</div>
+        <h2 id="lose-title">No Empty Sockets Left</h2>
+        <div class="go-sub" id="lose-sub">Every socket is filled and no cascades remain.</div>
+        <button id="btn-revive" class="btn btn-jade btn-lg">▶ Second Chance Revive (Ad)<span class="btn-sub">Clears the 4 tallest stacks · once per stage</span></button>
+        <button id="btn-daily-retry" class="btn btn-gold hidden">▶ Daily Retry (Ad)</button>
+        <button id="btn-retry" class="btn btn-dark">Restart Stage</button>
+        <div class="btn-row">
+          <button id="btn-lose-home" class="btn btn-dark">Menu</button>
+          <button id="btn-lose-share" class="btn btn-dark">Share Challenge</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Play -->
+    <div id="howto-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="card">
+        <div class="modal-head">
+          <h2 id="howto-title">How to Play</h2>
+          <button id="btn-howto-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <ul class="howto">
+          <li>Drag a stack from the 3-Stack Tray onto any empty honeycomb socket (or tap the stack, then tap a socket).</li>
+          <li>When neighbouring stacks share the same top colour, the smaller top group arc-flips onto the bigger one.</li>
+          <li>Gather 10 or more tiles of one colour on top and the group bursts into coins, revealing the colour below — chain reactions raise your COMBO up to ×5!</li>
+          <li>Frozen ice sockets thaw when a neighbouring stack bursts.</li>
+          <li>Reach the stage goal before the honeycomb fills up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card settings-card">
+        <div class="modal-head">
+          <h2 id="settings-title">Settings</h2>
+          <button id="btn-settings-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <div class="setting-row"><span>Sound Effects</span><button id="toggle-sound" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Haptic Vibration</span><button id="toggle-haptics" class="toggle on" aria-pressed="true">ON</button></div>
+        <button id="btn-howto-settings" class="btn btn-dark">How to Play</button>
+        <button id="btn-restart-level" class="btn btn-dark">Restart Stage</button>
+        <button id="btn-privacy" class="btn btn-dark">Privacy &amp; Ad Consent (UMP)</button>
+      </div>
+    </div>
+
+    <!-- UMP Consent Modal -->
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <h2 id="consent-title">Privacy &amp; Ad Preferences</h2>
+        <p class="modal-desc">Hexa Flow is free to play and supported by Google AdMob. Choose how ads are shown to you. You can change this anytime in Settings.</p>
+        <button id="btn-consent-all" class="btn btn-gold">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn btn-dark">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Cancel</button>
+      </div>
+    </div>
+
+    <!-- 3-Second Browser Ad Simulator -->
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top">
+          <span class="ad-tag">TEST AD</span>
+          <span id="sim-ad-type">Rewarded Video</span>
+          <span id="sim-ad-timer" class="sim-timer">3</span>
+        </div>
+        <div class="sim-ad-visual">
+          <div class="sim-gem">⬡</div>
+          <div class="sim-ad-title">Google AdMob Test Creative</div>
+          <div id="sim-ad-reward" class="sim-ad-reward">Reward: Hammer</div>
+        </div>
+        <div class="progress-track"><div id="sim-ad-bar" class="progress-fill"></div></div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ad-manager.js"></script>
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1019" />
+  <title>Blast Sudoku — Tactical Vault Edition</title>
+  <link rel="stylesheet" href="social-competitive.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-layer" aria-hidden="true"></div>
+  <div id="bg-vignette" aria-hidden="true"></div>
+
+  <div id="app">
+    <!-- Top Tactical HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-mode-picker" class="mode-pill" title="Change Mode & Difficulty">
+          <span class="mode-icon" id="hud-mode-icon">💣</span>
+          <span class="mode-text">
+            <strong id="hud-mode-label">BOMB DEFUSAL</strong>
+            <small id="hud-diff-label">MEDIUM • VAULT</small>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-chip score-chip">
+          <span class="stat-label">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-chip coins-chip" title="Vault Coins">
+          <span class="stat-label">VAULT</span>
+          <strong><span class="coin-dot">◈</span><span id="hud-coins">100</span></strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-social" class="icon-btn" title="Weekly League & Daily Bomb">
+          <span>🏆</span>
+          <span id="sc-daily-dot" class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Workspace (stacks vertically on phones, 2-column on unfolded foldables) -->
+    <main id="workspace">
+      <!-- Board Column -->
+      <section class="board-column">
+        <!-- Tactical Telemetry Bar (visible in portrait above board; mirrored/styled cleanly) -->
+        <div class="telemetry-bar" id="telemetry-bar">
+          <div class="shields-group" id="hud-shields" aria-label="Blast Shields">
+            <span class="shield-pip active">🛡️</span>
+            <span class="shield-pip active">🛡️</span>
+            <span class="shield-pip active">🛡️</span>
+          </div>
+
+          <div class="bomb-status-pill" id="bomb-status-pill">
+            <span class="pulse-dot"></span>
+            <span id="hud-bomb-text">3 BOMBS • FUSE 6</span>
+          </div>
+
+          <div class="streak-pill hidden" id="hud-streak">DEFUSE x2</div>
+
+          <div class="timer-pill" id="hud-timer">00:00</div>
+        </div>
+
+        <!-- 9x9 Vault Grid + FX Canvas -->
+        <div class="board-stage" id="board-stage">
+          <div class="board-bezel" id="board-bezel">
+            <div class="sudoku-board" id="sudoku-board" role="grid" aria-label="9 by 9 Blast Sudoku Grid"></div>
+            <canvas id="fx-canvas" aria-hidden="true"></canvas>
+          </div>
+          <!-- Smart Hint / Defuse Toast -->
+          <div id="toast-banner" class="toast-banner hidden" role="status"></div>
+        </div>
+      </section>
+
+      <!-- Control Deck Column (below board on phone, right side on unfolded foldable) -->
+      <aside class="control-deck">
+        <!-- Foldable-only Tactical Info Card -->
+        <div class="fold-intel-card" id="fold-intel-card">
+          <div class="intel-title">TACTICAL VAULT INTEL</div>
+          <div class="intel-grid">
+            <div class="intel-stat">
+              <span>DEFUSED</span>
+              <strong id="intel-defused">0</strong>
+            </div>
+            <div class="intel-stat">
+              <span>STREAK</span>
+              <strong id="intel-streak">x1</strong>
+            </div>
+            <div class="intel-stat">
+              <span>REMAINING</span>
+              <strong id="intel-remaining">48</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Tools -->
+        <div class="action-bar">
+          <button id="btn-undo" class="tool-btn" title="Undo">
+            <span class="tool-ico">↶</span>
+            <span class="tool-lbl">Undo</span>
+          </button>
+          <button id="btn-erase" class="tool-btn" title="Erase">
+            <span class="tool-ico">⌫</span>
+            <span class="tool-lbl">Erase</span>
+          </button>
+          <button id="btn-notes" class="tool-btn" title="Pencil Notes" aria-pressed="false">
+            <span class="tool-ico">✎</span>
+            <span class="tool-lbl">Notes</span>
+            <span class="tool-badge off" id="notes-badge">OFF</span>
+          </button>
+          <button id="btn-hint" class="tool-btn accent-cyan" title="Smart Logical Hint">
+            <span class="tool-ico">💡</span>
+            <span class="tool-lbl">Hint</span>
+            <span class="tool-badge" id="hint-badge">2</span>
+          </button>
+          <button id="btn-defuse-ad" class="tool-btn accent-emerald" title="Instant Defuse Urgent Bomb (Rewarded Ad)">
+            <span class="tool-ico">❄️</span>
+            <span class="tool-lbl">Defuse</span>
+            <span class="tool-badge ad-tag" id="defuse-badge">AD</span>
+          </button>
+        </div>
+
+        <!-- Tactile 1-9 Brass Number Pad -->
+        <div class="numpad" id="numpad" role="group" aria-label="Number Pad 1 to 9"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Dedicated Isolated 56px Bottom Banner Ad Safe Zone -->
+  <div id="banner-container" role="region" aria-label="Advertisement">
+    <div id="banner-placeholder">
+      <span class="ad-pill">AD</span>
+      <span>AdMob Test Banner • 320×50 Adaptive Safe Zone</span>
+    </div>
+  </div>
+
+  <!-- Mode & Difficulty Picker Modal -->
+  <div id="mode-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>SELECT VAULT MISSION</h2>
+          <p class="modal-sub">Every board is verified unique-solution</p>
+        </div>
+        <button class="modal-close" data-close="mode-modal">✕</button>
+      </div>
+
+      <div class="mode-tabs" id="mode-selector">
+        <button class="mode-card active" data-mode="bomb">
+          <span class="mc-ico">💣</span>
+          <strong>Bomb Defusal</strong>
+          <small>Move-fuse bombs &amp; streak combos</small>
+        </button>
+        <button class="mode-card" data-mode="blitz">
+          <span class="mc-ico">⏱️</span>
+          <strong>Blitz Bomb</strong>
+          <small>Live ticking seconds fuses</small>
+        </button>
+        <button class="mode-card" data-mode="classic">
+          <span class="mc-ico">🏛️</span>
+          <strong>Classic Zen</strong>
+          <small>Pure distraction-free 9×9</small>
+        </button>
+      </div>
+
+      <div class="diff-section-label">DIFFICULTY TIER</div>
+      <div class="diff-grid" id="diff-selector">
+        <button class="diff-btn" data-diff="easy"><strong>Easy</strong><small>38 clues • 2 bombs</small></button>
+        <button class="diff-btn active" data-diff="medium"><strong>Medium</strong><small>33 clues • 3 bombs</small></button>
+        <button class="diff-btn" data-diff="hard"><strong>Hard</strong><small>29 clues • 3 bombs</small></button>
+        <button class="diff-btn" data-diff="expert"><strong>Expert</strong><small>25 clues • 4 bombs</small></button>
+        <button class="diff-btn chaos-btn" data-diff="chaos"><strong>Chaos Master</strong><small>23 clues • 5 bombs • 4-move fuse</small></button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-start-mission" class="btn-primary">DEPLOY NEW VAULT</button>
+        <button id="btn-daily-shortcut" class="btn-secondary">📅 PLAY DAILY BOMB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card victory-card">
+      <div class="victory-emblem">🏆</div>
+      <h2 id="vic-title">VAULT UNLOCKED!</h2>
+      <p class="modal-sub" id="vic-sub">Bomb Defusal • Medium</p>
+
+      <div class="result-grid">
+        <div class="res-box"><span>SCORE</span><strong id="vic-score">0</strong></div>
+        <div class="res-box"><span>BOMBS DEFUSED</span><strong id="vic-defused">0</strong></div>
+        <div class="res-box"><span>TIME</span><strong id="vic-time">00:00</strong></div>
+        <div class="res-box"><span>VAULT COINS</span><strong id="vic-coins">+40</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-double-coins" class="btn-reward">🎬 WATCH AD FOR 2× COINS</button>
+        <button id="btn-next-vault" class="btn-primary">NEXT VAULT ▸</button>
+        <button id="btn-share-win" class="btn-ghost">CHALLENGE A FRIEND</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card danger-card">
+      <div class="victory-emblem">💥</div>
+      <h2>VAULT BREACHED</h2>
+      <p class="modal-sub">All 3 Blast Shields shattered</p>
+
+      <div class="result-grid">
+        <div class="res-box"><span>SCORE</span><strong id="go-score">0</strong></div>
+        <div class="res-box"><span>DEFUSED</span><strong id="go-defused">0</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-revive-ad" class="btn-reward">🛡️ WATCH AD TO RESTORE SHIELDS (1×)</button>
+        <button id="btn-retry-vault" class="btn-primary">NEW VAULT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>VAULT SETTINGS</h2>
+        <button class="modal-close" data-close="settings-modal">✕</button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span>Sound Effects</span>
+          <input type="checkbox" id="opt-sound" checked />
+        </label>
+        <label class="setting-row">
+          <span>Auto-Clear Pencil Notes</span>
+          <input type="checkbox" id="opt-autonotes" checked />
+        </label>
+        <label class="setting-row">
+          <span>Highlight Conflicts</span>
+          <input type="checkbox" id="opt-conflicts" checked />
+        </label>
+      </div>
+      <div class="how-to-box">
+        <strong>How Bomb Defusal Works:</strong>
+        <p>Fill glowing Bomb Cells with their true digit before the fuse hits 0. Each defusal builds your <strong>Defuse Streak (up to x5)</strong>. Mistakes or detonations crack 1 of your 3 Blast Shields.</p>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-privacy-opts" class="btn-secondary">Ad Privacy &amp; Consent</button>
+        <button class="btn-ghost" data-close="settings-modal">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UMP Consent Modal -->
+  <div id="consent-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Privacy &amp; Ad Preferences</h2>
+      <p class="modal-sub">Blast Sudoku is free to play, supported by Google AdMob. Choose how ads are shown. No account or personal profile is required.</p>
+      <div class="modal-actions">
+        <button id="btn-consent-all" class="btn-primary">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn-secondary">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn-ghost hidden">Keep Current Choice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser Simulated Ad Modal -->
+  <div id="sim-ad" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card sim-ad-card">
+      <div class="sim-ad-top">
+        <span class="ad-pill">TEST AD</span>
+        <span id="sim-ad-type">Rewarded Video</span>
+        <span id="sim-ad-timer" class="sim-timer">3</span>
+      </div>
+      <div class="sim-ad-body">
+        <div class="sim-ad-graphic">⚡</div>
+        <strong id="sim-ad-reward">Reward: Smart Hint</strong>
+        <small>AdMob Test Mode • Browser Simulator</small>
+        <div class="sim-progress"><div id="sim-ad-bar"></div></div>
+      </div>
+      <button id="sim-ad-close" class="btn-secondary">Skip (no reward) ✕</button>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="sudoku-engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

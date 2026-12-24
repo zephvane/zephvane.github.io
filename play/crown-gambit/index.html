@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d110f">
+  <title>Crown &amp; Gambit — Grandmaster Chess &amp; Puzzles</title>
+  <link rel="stylesheet" href="social-competitive.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" data-board-theme="emerald">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="brand-crest" id="btn-open-home" role="button" tabindex="0" aria-label="Game Menu">
+          <span class="crest-crown">♔</span>
+          <div class="crest-text">
+            <span class="crest-title">Crown &amp; Gambit</span>
+            <span class="crest-sub" id="hud-mode-sub">vs Strategist AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill" title="Rating">
+          <span class="pill-lbl" id="hud-elo-lbl">ELO</span>
+          <strong id="hud-elo">1200</strong>
+        </div>
+        <div class="stat-pill pill-gold" title="Crowns">
+          <span class="pill-lbl">♛</span>
+          <strong id="hud-crowns">0</strong>
+        </div>
+        <button id="btn-league" class="icon-btn" title="Weekly League" aria-label="Weekly League">🏆</button>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-settings" class="icon-btn" title="Match &amp; Settings" aria-label="Match and Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher Tabs (phone / compact) -->
+    <nav id="mode-tabs" class="mode-tabs" aria-label="Game Modes">
+      <button class="mode-tab active" data-mode="chess">Play Chess</button>
+      <button class="mode-tab" data-mode="puzzle">Puzzles</button>
+      <button class="mode-tab" data-mode="rush">Rush</button>
+      <button class="mode-tab" data-mode="daily">Daily</button>
+    </nav>
+
+    <!-- Main Stage (switches to 2-column row on unfolded foldables >= 640px) -->
+    <main id="main-stage">
+      <!-- Left / Primary Column: Opponent Bar + Square Board + Player Bar -->
+      <section id="board-column">
+        <!-- Opponent Strip -->
+        <div class="player-bar" id="top-player-bar">
+          <div class="player-id">
+            <span class="player-dot" id="top-dot"></span>
+            <span class="player-name" id="top-name">Strategist AI</span>
+            <span class="player-badge" id="top-badge">Lv.3</span>
+          </div>
+          <div class="captured-row" id="top-captured"></div>
+          <div class="clock-box" id="top-clock">∞</div>
+        </div>
+
+        <!-- Chessboard Frame -->
+        <div id="board-stage">
+          <div id="board-frame">
+            <div id="chessboard" role="grid" aria-label="Chessboard"></div>
+            <svg id="hint-layer" viewBox="0 0 800 800" aria-hidden="true"></svg>
+            <div id="anim-layer" aria-hidden="true"></div>
+            <div id="board-toast" class="hidden" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Player Strip -->
+        <div class="player-bar" id="bottom-player-bar">
+          <div class="player-id">
+            <span class="player-dot" id="bottom-dot"></span>
+            <span class="player-name" id="bottom-name">You (White)</span>
+            <span class="player-badge" id="bottom-badge">1200</span>
+          </div>
+          <div class="captured-row" id="bottom-captured"></div>
+          <div class="clock-box" id="bottom-clock">∞</div>
+        </div>
+      </section>
+
+      <!-- Right / Control Column (bottom strip on phone, side panel on foldable) -->
+      <aside id="side-panel">
+        <!-- Puzzle Info Card (visible in Puzzle / Rush / Daily modes) -->
+        <div id="puzzle-panel" class="panel-card hidden">
+          <div class="puzzle-top-row">
+            <span class="theme-chip" id="pz-theme">Mate in 1</span>
+            <span class="pz-meta" id="pz-meta">★ 840</span>
+          </div>
+          <div class="pz-title-row">
+            <strong id="pz-title">Scholar's Finale</strong>
+            <span id="pz-lives" class="pz-lives hidden">♥♥♥</span>
+          </div>
+          <div class="pz-status" id="pz-status">White to move — find the winning tactic!</div>
+        </div>
+
+        <!-- Move History Strip / Table (visible in Chess mode) -->
+        <div id="moves-panel" class="panel-card">
+          <div class="panel-head">
+            <span class="panel-lbl">MOVE LOG</span>
+            <span class="turn-chip" id="turn-status">White to move</span>
+          </div>
+          <div id="move-list" class="move-list"></div>
+        </div>
+
+        <!-- Action Controls -->
+        <div id="action-bar" class="action-bar">
+          <button id="btn-hint" class="act-btn act-gold" title="Grandmaster Hint (Ad)">
+            <span class="act-ico">💡</span>
+            <span class="act-txt">Hint<small>Ad</small></span>
+          </button>
+          <button id="btn-undo" class="act-btn act-dark" title="Undo Move (Ad)">
+            <span class="act-ico">↶</span>
+            <span class="act-txt">Undo<small>Ad</small></span>
+          </button>
+          <button id="btn-flip" class="act-btn act-dark" title="Flip Board">
+            <span class="act-ico">⇄</span>
+            <span class="act-txt">Flip</span>
+          </button>
+          <button id="btn-secondary" class="act-btn act-emerald" title="New Match / Next">
+            <span class="act-ico" id="btn-sec-ico">✦</span>
+            <span class="act-txt" id="btn-sec-txt">New</span>
+          </button>
+        </div>
+
+        <!-- Foldable-only Quick Club Card -->
+        <div class="panel-card foldable-only" id="club-card">
+          <div class="panel-head">
+            <span class="panel-lbl">GRANDMASTER CLUB</span>
+            <span class="panel-lbl" id="club-solved-count">0/45 Solved</span>
+          </div>
+          <div class="club-btns">
+            <button id="btn-side-daily" class="btn btn-sm btn-gold">Daily Tactical Puzzle</button>
+            <button id="btn-side-league" class="btn btn-sm btn-dark">Weekly League</button>
+            <button id="btn-side-setup" class="btn btn-sm btn-dark">Match Setup &amp; AI</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Dedicated Isolated 56px Bottom Banner Safe Zone (never overlaps gameplay) -->
+    <div id="banner-container" role="region" aria-label="Advertisement">
+      <div id="banner-placeholder">
+        <span class="banner-tag">AD</span>
+        <span class="banner-text">AdMob Test Banner · 320×50 Safe Zone</span>
+      </div>
+    </div>
+
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- Welcome / Match Setup Overlay -->
+    <div id="setup-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+      <div class="card setup-card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">GRANDMASTER CLUB</div>
+            <h2 id="setup-title">Crown &amp; Gambit</h2>
+          </div>
+          <button id="btn-close-setup" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="setup-group">
+          <label class="setup-lbl">Opponent</label>
+          <div class="seg-row" id="seg-opponent">
+            <button class="seg-btn active" data-val="ai">Offline AI</button>
+            <button class="seg-btn" data-val="pvp">Pass &amp; Play</button>
+          </div>
+        </div>
+
+        <div class="setup-group" id="ai-level-group">
+          <label class="setup-lbl">AI Strength</label>
+          <div class="seg-grid" id="seg-ai">
+            <button class="seg-btn" data-val="novice">Novice</button>
+            <button class="seg-btn" data-val="club">Club</button>
+            <button class="seg-btn active" data-val="strategist">Strategist</button>
+            <button class="seg-btn" data-val="grandmaster">Grandmaster</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <label class="setup-lbl">Clock Mode</label>
+          <div class="seg-row" id="seg-clock">
+            <button class="seg-btn active" data-val="0">Zen (∞)</button>
+            <button class="seg-btn" data-val="300">5+0 Blitz</button>
+            <button class="seg-btn" data-val="600">10+0 Rapid</button>
+          </div>
+        </div>
+
+        <div class="setup-group" id="side-group">
+          <label class="setup-lbl">Play As</label>
+          <div class="seg-row" id="seg-side">
+            <button class="seg-btn active" data-val="w">♔ White</button>
+            <button class="seg-btn" data-val="b">♚ Black</button>
+            <button class="seg-btn" data-val="r">🎲 Random</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <label class="setup-lbl">Board Finish</label>
+          <div class="seg-row" id="seg-theme">
+            <button class="seg-btn active" data-val="emerald">Club Emerald</button>
+            <button class="seg-btn" data-val="walnut">Royal Walnut</button>
+          </div>
+        </div>
+
+        <button id="btn-start-match" class="btn btn-gold btn-lg">Start Match</button>
+
+        <div class="setup-divider"></div>
+        <div class="btn-row">
+          <button id="btn-setup-puzzles" class="btn btn-emerald">45 Tactical Puzzles</button>
+          <button id="btn-setup-rush" class="btn btn-dark">Puzzle Rush</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-setup-privacy" class="btn btn-xs btn-ghost">Ad Privacy Options</button>
+          <button id="btn-setup-resign" class="btn btn-xs btn-ghost">Resign Current Match</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pawn Promotion Picker Modal -->
+    <div id="promo-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Choose Promotion Piece">
+      <div class="card promo-card">
+        <div class="eyebrow">PAWN PROMOTION</div>
+        <h3>Crown Your Piece</h3>
+        <div id="promo-choices" class="promo-choices"></div>
+      </div>
+    </div>
+
+    <!-- Game Over / Match / Rush Result Overlay -->
+    <div id="result-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <div class="card result-card">
+        <div class="eyebrow" id="res-eyebrow">MATCH COMPLETE</div>
+        <h2 id="res-title">Checkmate!</h2>
+        <div class="res-sub" id="res-sub">White wins by checkmate · 24 moves</div>
+
+        <div class="res-stats">
+          <div class="res-stat">
+            <span class="pill-lbl" id="res-stat1-lbl">RATING</span>
+            <strong id="res-stat1-val">1214 (+14)</strong>
+          </div>
+          <div class="res-stat">
+            <span class="pill-lbl">CROWNS</span>
+            <strong id="res-crowns-val">+30 ♛</strong>
+          </div>
+        </div>
+
+        <button id="btn-double-crowns" class="btn btn-gold">▶ 2× Crowns (Ad)</button>
+        <button id="btn-rush-revive" class="btn btn-emerald hidden">▶ Revive Rush +1 ♥ (Ad)</button>
+        <button id="btn-res-primary" class="btn btn-emerald btn-lg">Play Again</button>
+        <div class="btn-row">
+          <button id="btn-res-share" class="btn btn-dark">Share Challenge</button>
+          <button id="btn-res-league" class="btn btn-dark">Weekly League</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UMP Privacy Consent Modal -->
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <div class="eyebrow">PRIVACY &amp; ADS (UMP)</div>
+        <h2 id="consent-title">Your Ad Preferences</h2>
+        <p class="consent-copy">
+          Crown &amp; Gambit is free and supported by compliant Google AdMob ads. Choose whether to allow personalized ads or limited non-personalized ads. You can change this anytime in Settings.
+        </p>
+        <button id="btn-consent-all" class="btn btn-gold btn-lg">Consent (Personalized Ads)</button>
+        <button id="btn-consent-limited" class="btn btn-dark">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Keep Current Setting</button>
+      </div>
+    </div>
+
+    <!-- 3-Second Browser Ad Simulator -->
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top">
+          <span class="banner-tag">TEST AD</span>
+          <span id="sim-ad-type">Rewarded Video</span>
+          <span id="sim-ad-timer" class="sim-timer">3</span>
+        </div>
+        <div class="sim-ad-body">
+          <div class="sim-crest">♛</div>
+          <h3>Google AdMob Test Preview</h3>
+          <p id="sim-ad-reward">Reward: Grandmaster Hint</p>
+          <div class="sim-bar-wrap"><div id="sim-ad-bar" class="sim-bar"></div></div>
+        </div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="chess-engine.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="pieces.js"></script>
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

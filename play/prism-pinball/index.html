@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Neon Vault — Arcade Pinball</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23090b1c' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23dfe8f5'/%3E%3Ccircle cx='13' cy='13' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" aria-label="Menu">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="pill token-pill" id="token-pill" title="Vault Tokens">
+          <span class="token-ico" aria-hidden="true"></span>
+          <span id="token-count">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="score-row"><span id="score-value">0</span></div>
+        <div class="sub-score-row">
+          <span class="best-label">BEST <strong id="best-value">0</strong></span>
+          <span id="mult-badge" class="mult-badge">×1</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-trophy" class="icon-btn trophy-btn" aria-label="Weekly League and Daily Tournament">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-tables" class="icon-btn" aria-label="Pinball Tables">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17l3-3 3 2"/></svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="status-bar" aria-label="Ball status">
+      <span id="mode-pill" class="mode-pill">CYBER VAULT</span>
+      <span id="balls-label" class="balls-label"><span class="ball-dot on"></span><span class="ball-dot on"></span><span class="ball-dot on"></span> BALL 1/3</span>
+      <span id="saver-pill" class="saver-pill hidden">BALL SAVER</span>
+      <span id="frenzy-pill" class="frenzy-pill hidden">MULTI-BALL ×2</span>
+      <span id="streak-pill" class="streak-pill">STREAK 1</span>
+    </section>
+
+    <div id="play-row">
+      <main id="stage">
+        <canvas id="game-canvas" aria-label="Neon Vault pinball table"></canvas>
+        <div id="toast" class="toast hidden"></div>
+        <div id="launch-hint" class="launch-hint hidden">PULL PLUNGER ▾</div>
+      </main>
+
+      <aside class="side-panel" aria-label="Scoreboard and boosters">
+        <div class="side-score">
+          <span class="side-lbl">SCORE</span>
+          <strong id="side-score">0</strong>
+          <span class="side-sub">BEST <b id="side-best">0</b></span>
+        </div>
+        <div class="side-card mult-card">
+          <span class="side-lbl">MULTIPLIER</span>
+          <div class="mult-steps" id="mult-steps"><span>×2</span><span>×3</span><span>×4</span><span>×5</span><span>×6</span><span>×7</span><span>×8</span></div>
+        </div>
+        <div class="side-card">
+          <span class="side-lbl">TABLE MISSIONS</span>
+          <ul class="missions" id="missions"></ul>
+        </div>
+        <div class="side-card">
+          <span class="side-lbl">STATUS</span>
+          <div class="side-status" id="side-status">Ball 1 / 3</div>
+        </div>
+        <div class="rail-boosters" id="rail-boosters"></div>
+      </aside>
+    </div>
+
+    <nav id="controls" aria-label="Flipper and plunger controls">
+      <button id="btn-flip-left" class="flip-btn left" aria-label="Left flipper"><span>◀</span> LEFT</button>
+      <div id="boost-strip">
+        <button id="btn-multiball" class="mini-boost">▶ MULTI-BALL</button>
+        <div id="power-gauge" aria-label="Plunger power"><div id="power-fill"></div></div>
+      </div>
+      <button id="btn-plunger" class="plunger-btn" aria-label="Plunger launch">LAUNCH</button>
+      <button id="btn-flip-right" class="flip-btn right" aria-label="Right flipper">RIGHT <span>▶</span></button>
+    </nav>
+
+    <footer id="banner-container" aria-label="Advertisement">
+      <div id="banner-placeholder">
+        <span class="ad-tag">AD</span>
+        <span class="ad-copy">AdMob Test Banner · 320×50</span>
+      </div>
+    </footer>
+
+    <div id="home-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="card home-card">
+        <div class="crest-badge" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 54 54"><rect x="3" y="3" width="48" height="48" rx="12" fill="#0b0f2a" stroke="#00f0ff" stroke-width="2.5"/><circle cx="27" cy="25" r="12" fill="#dfe8f5"/><circle cx="22" cy="20" r="4" fill="#fff"/><path d="M12 42 L22 36 M42 42 L32 36" stroke="#ff2bd6" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <h1 id="home-title" class="game-title">NEON VAULT</h1>
+        <p class="game-subtitle">Hyper-Neon Arcade Pinball</p>
+        <div class="home-stats">
+          <div class="stat-box"><span class="stat-lbl">BEST SCORE</span><strong id="home-best">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">TOKENS</span><strong id="home-tokens">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">STREAK</span><strong id="home-streak">1</strong></div>
+        </div>
+        <button id="btn-play" class="btn btn-neon btn-lg">Play <span id="home-table-name">Cyber Vault</span></button>
+        <button id="btn-home-daily" class="btn btn-magenta">Daily High-Score Tournament · 2:00 Blitz</button>
+        <div class="btn-row">
+          <button id="btn-home-tables" class="btn btn-dark">Tables</button>
+          <button id="btn-home-league" class="btn btn-dark">Weekly League</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tables-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tables-title">
+      <div class="card tables-card">
+        <div class="modal-head">
+          <h2 id="tables-title">Pinball Tables</h2>
+          <button id="btn-tables-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <p class="modal-desc">Unlock illustrated tables with Vault Tokens, or watch a rewarded ad for a free 1-game Table Trial.</p>
+        <div id="tables-list" class="tables-list"></div>
+      </div>
+    </div>
+
+    <div id="game-over-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+      <div class="card go-card">
+        <div class="go-eyebrow" id="go-mode-label">GAME OVER</div>
+        <h2 id="go-title">Ball Drained</h2>
+        <div class="go-score-big" id="go-score">0</div>
+        <div class="go-sub" id="go-sub">Best: 0</div>
+        <div class="go-tokens-box">
+          <span>Earned <strong id="go-tokens-earned">+0</strong> Vault Tokens</span>
+          <button id="btn-double-tokens" class="btn btn-sm btn-gold">▶ 2× Tokens (Ad)</button>
+        </div>
+        <button id="btn-revive" class="btn btn-magenta btn-lg">▶ Extra Ball Revive (Ad)<span class="btn-sub">Keep your score · Ball Saver on</span></button>
+        <button id="btn-daily-retry" class="btn btn-magenta btn-lg hidden">▶ Daily Tournament Retry (Ad)<span class="btn-sub">One more 2:00 Blitz attempt</span></button>
+        <button id="btn-play-again" class="btn btn-neon">Play Again</button>
+        <div class="btn-row">
+          <button id="btn-go-share" class="btn btn-dark">Challenge a Friend</button>
+          <button id="btn-go-league" class="btn btn-dark">League</button>
+        </div>
+        <button id="btn-go-home" class="btn btn-ghost">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card settings-card">
+        <div class="modal-head">
+          <h2 id="settings-title">Settings</h2>
+          <button id="btn-settings-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <div class="setting-row"><span>Sound Effects</span><button id="toggle-sound" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Haptic Vibration</span><button id="toggle-haptics" class="toggle on" aria-pressed="true">ON</button></div>
+        <p class="modal-desc">Controls: tap or hold the left / right half of the table, use the LEFT / RIGHT buttons, or keyboard ← → (A / D). Launch with the LAUNCH button (hold for power) or Space.</p>
+        <button id="btn-new-run" class="btn btn-dark">Restart Game</button>
+        <button id="btn-privacy" class="btn btn-dark">Privacy &amp; Ad Consent (UMP)</button>
+      </div>
+    </div>
+
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <h2 id="consent-title">Privacy &amp; Ad Preferences</h2>
+        <p class="modal-desc">Neon Vault is free to play and supported by Google AdMob. Choose how ads are shown to you. You can change this anytime in Settings.</p>
+        <button id="btn-consent-all" class="btn btn-gold" data-consent="all">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn btn-dark" data-consent="non_personalized">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Cancel</button>
+      </div>
+    </div>
+
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top">
+          <span class="ad-tag">TEST AD</span>
+          <span id="sim-ad-type">Rewarded Video</span>
+          <span id="sim-ad-timer" class="sim-timer">3</span>
+        </div>
+        <div class="sim-ad-visual">
+          <div class="sim-gem">◉</div>
+          <div class="sim-ad-title">Google AdMob Test Creative</div>
+          <div id="sim-ad-reward" class="sim-ad-reward">Reward</div>
+        </div>
+        <div class="progress-track"><div id="sim-ad-bar" class="progress-fill"></div></div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ad-manager.js"></script>
+  <script src="audio.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="physics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

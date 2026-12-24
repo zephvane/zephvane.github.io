@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Orbit Breaker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="social-competitive.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="game" aria-label="Orbit Breaker arena"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="bar hp-bar"><div id="hpFill" class="fill"></div><div id="shieldFill" class="fill shield"></div><span id="hpText" class="bar-text">100 / 100</span></div>
+            <div class="hud-stats"><span id="coinHud" class="hud-chip"><svg class="ico gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h3.8a1.6 1.6 0 0 1 0 3.2h-2.6a1.6 1.6 0 0 0 0 3.2H14"/></svg><b id="coinHudVal">0</b></span><span id="killHud" class="hud-chip"><svg class="ico pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.6"/></svg><b id="killHudVal">0</b></span></div>
+          </div>
+          <div class="hud-center">
+            <div id="waveLabel" class="wave-label">WAVE 1</div>
+            <div id="waveTimer" class="wave-timer">0:25</div>
+          </div>
+          <div class="hud-right">
+            <div id="scoreHud" class="score">0</div>
+            <button id="pauseBtn" class="icon-btn" aria-label="Pause"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg></button>
+          </div>
+        </div>
+        <div class="xp-wrap">
+          <div class="bar xp-bar"><div id="xpFill" class="fill"></div></div>
+          <span id="levelLabel" class="level-label">LV 1</span>
+        </div>
+        <div id="bossWrap" class="boss-wrap hidden">
+          <span id="bossName" class="boss-name">BOSS</span>
+          <div class="bar boss-bar"><div id="bossFill" class="fill"></div></div>
+        </div>
+        <div id="hint" class="hint">Drag anywhere to move · Your core auto-fires</div>
+      </div>
+
+      <!-- Main menu -->
+      <section id="menuScreen" class="screen">
+        <div class="menu-inner">
+          <div class="logo-orb" aria-hidden="true"><img src="assets/ship-player.png" alt="" /></div>
+          <h1 class="title">ORBIT<span>BREAKER</span></h1>
+          <p class="tagline">One-thumb arcade roguelite</p>
+          <div class="menu-stats">
+            <div><small>BEST WAVE</small><b id="menuBestWave">0</b></div>
+            <div><small>HIGH SCORE</small><b id="menuHighScore">0</b></div>
+            <div><small>COINS</small><b id="menuCoins" class="gold">0</b></div>
+          </div>
+          <button id="playBtn" class="btn primary big"><svg class="ico fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span>PLAY</span></button>
+          <div class="menu-row comp-row">
+            <button id="dailyBtn" class="btn daily-btn"><span class="daily-main"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17.5h3"/></svg> DAILY GAUNTLET</span></button>
+            <button id="btn-trophy" class="btn trophy-btn" aria-label="Leagues, Daily Gauntlet and friend challenges" title="Leagues &amp; Challenges"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.7 3.5M17 6h2.5a2.5 2.5 0 0 1-2.7 3.5"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z"/></svg></button>
+          </div>
+          <div class="menu-row">
+            <button id="shopBtn" class="btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg><span>UPGRADES</span></button>
+            <button id="settingsBtn" class="btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>SETTINGS</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level-up cards -->
+      <section id="levelScreen" class="screen overlay hidden">
+        <h2 class="screen-title glow">LEVEL UP!</h2>
+        <p class="screen-sub">Choose one upgrade</p>
+        <div id="cards" class="cards"></div>
+        <button id="rerollBtn" class="btn reward"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span>Watch Ad · Reroll Upgrades</span></button>
+      </section>
+
+      <!-- Pause -->
+      <section id="pauseScreen" class="screen overlay hidden">
+        <h2 class="screen-title">PAUSED</h2>
+        <div id="pauseBuild" class="build-list"></div>
+        <button id="resumeBtn" class="btn primary">RESUME</button>
+        <button id="quitBtn" class="btn">QUIT TO MENU</button>
+      </section>
+
+      <!-- Revive offer -->
+      <section id="reviveScreen" class="screen overlay hidden">
+        <h2 class="screen-title danger">CORE DESTROYED</h2>
+        <p class="screen-sub">Revive once per run: full HP, blast nearby enemies, 3s invincibility.</p>
+        <button id="reviveBtn" class="btn reward big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span>Watch Ad · Revive</span></button>
+        <button id="skipReviveBtn" class="btn ghost">No thanks</button>
+        <div class="revive-timer"><div id="reviveTimerFill"></div></div>
+      </section>
+
+      <!-- Game over -->
+      <section id="gameOverScreen" class="screen overlay hidden">
+        <h2 id="goTitle" class="screen-title danger">RUN OVER</h2>
+        <p id="newBest" class="new-best hidden"><svg class="ico fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg> NEW BEST <svg class="ico fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg></p>
+        <div class="results">
+          <div><small>WAVE REACHED</small><b id="goWave">1</b></div>
+          <div><small>SCORE</small><b id="goScore">0</b></div>
+          <div><small>KILLS</small><b id="goKills">0</b></div>
+          <div><small>TIME</small><b id="goTime">0:00</b></div>
+        </div>
+        <div class="coin-result"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h3.8a1.6 1.6 0 0 1 0 3.2h-2.6a1.6 1.6 0 0 0 0 3.2H14"/></svg> <b id="goCoins">0</b> <span id="goDoubled" class="doubled hidden">2x!</span></div>
+        <p id="goLeague" class="go-league hidden"></p>
+        <button id="doubleBtn" class="btn reward"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span>Watch Ad · 2x Coins</span></button>
+        <button id="goShareBtn" class="btn share-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg><span>Challenge a Friend</span></button>
+        <button id="againBtn" class="btn primary big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 3.5V8h4.5"/></svg><span>PLAY AGAIN</span></button>
+        <div class="menu-row">
+          <button id="goShopBtn" class="btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg><span>UPGRADES</span></button>
+          <button id="goMenuBtn" class="btn">MENU</button>
+        </div>
+      </section>
+
+      <!-- Meta shop -->
+      <section id="shopScreen" class="screen overlay hidden">
+        <div class="shop-head">
+          <h2 class="screen-title">UPGRADES</h2>
+          <div class="shop-coins"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h3.8a1.6 1.6 0 0 1 0 3.2h-2.6a1.6 1.6 0 0 0 0 3.2H14"/></svg> <b id="shopCoins">0</b></div>
+        </div>
+        <p class="screen-sub">Permanent boosts for every run</p>
+        <div id="shopList" class="shop-list"></div>
+        <button id="shopBackBtn" class="btn primary">BACK</button>
+      </section>
+
+      <!-- Settings -->
+      <section id="settingsScreen" class="screen overlay hidden">
+        <h2 class="screen-title">SETTINGS</h2>
+        <div class="settings-list">
+          <label class="setting-row"><span>Sound</span><button id="soundToggle" class="toggle" aria-pressed="true">ON</button></label>
+          <label class="setting-row"><span>Music</span><button id="musicToggle" class="toggle" aria-pressed="true">ON</button></label>
+          <label class="setting-row"><span>Screen Shake</span><button id="shakeToggle" class="toggle" aria-pressed="true">ON</button></label>
+          <div class="setting-row"><span>Privacy Preferences</span><button id="privacyBtn" class="btn small">OPEN</button></div>
+          <div class="setting-row"><span>Reset Progress</span><button id="resetBtn" class="btn small danger-btn">RESET</button></div>
+        </div>
+        <p id="consentInfo" class="consent-info"></p>
+        <p class="consent-info">Orbit Breaker v1.0 MVP · Ads use Google test IDs in this build.</p>
+        <button id="settingsBackBtn" class="btn primary">BACK</button>
+      </section>
+
+      <!-- Privacy preferences (simulated UMP form in browser) -->
+      <section id="privacyModal" class="screen overlay modal-top hidden">
+        <div class="dialog">
+          <h3>Privacy Preferences</h3>
+          <p>Ads keep Orbit Breaker free. Choose whether ads may be personalized. You can change this anytime in Settings.</p>
+          <button id="privacyPersonalized" class="btn primary">Allow personalized ads</button>
+          <button id="privacyNonPersonalized" class="btn">Non-personalized ads only</button>
+        </div>
+      </section>
+
+      <!-- Simulated ad preview -->
+      <section id="adModal" class="screen ad-modal hidden">
+        <div id="adStage" class="ad-stage" data-kind="rewarded">
+          <div class="ad-header"><span class="ad-tag">Ad</span><span id="adTitle">Rewarded Video</span><span id="adCountdown" class="ad-count">3s</span></div>
+          <div class="ad-body">
+            <div class="ad-sim-visual"><div class="ad-sim-ring"></div><div class="ad-sim-ring r2"></div></div>
+            <p class="ad-sim-label">Simulated ad preview (test mode)</p>
+            <p id="adSubtitle" class="ad-sub"></p>
+          </div>
+          <div class="ad-progress-track"><div id="adProgress" class="ad-progress"></div></div>
+          <button id="adClose" class="btn primary" disabled>Please wait…</button>
+        </div>
+      </section>
+
+      <div id="rotateHint" class="rotate-hint hidden">Rotate to portrait for the best experience</div>
+    </main>
+    <!-- Dedicated banner safe zone: outside the playable canvas, no gameplay touches land here -->
+    <div id="bannerZone" aria-label="Advertisement area"></div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

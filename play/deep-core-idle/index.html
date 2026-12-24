@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>Deep Core Idle</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top resource HUD -->
+    <header id="hud">
+      <div class="res res-ore" id="res-ore-box">
+        <span class="res-icon ore-icon"></span>
+        <div class="res-col"><span class="res-value" id="res-ore">0</span><span class="res-rate" id="res-dps">0/s</span></div>
+      </div>
+      <div class="res res-gem">
+        <span class="res-icon gem-icon"></span>
+        <div class="res-col"><span class="res-value" id="res-gems">0</span><span class="res-rate">Gems</span></div>
+      </div>
+      <div class="res res-dm" id="res-dm-box">
+        <span class="res-icon dm-icon"></span>
+        <div class="res-col"><span class="res-value" id="res-dm">0</span><span class="res-rate" id="res-dm-bonus">+0%</span></div>
+      </div>
+      <button class="icon-btn trophy-btn" id="btn-trophy" aria-label="Leagues and Daily Core Rush" title="Leagues &amp; Daily Core Rush" data-ico="trophy"></button>
+      <button class="icon-btn" id="btn-mute" aria-label="Toggle sound" title="Sound" data-ico="sound"></button>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings" data-ico="gear"></button>
+    </header>
+
+    <!-- Mining shaft -->
+    <section id="shaft-wrap" aria-label="Mining shaft">
+      <canvas id="shaft-canvas"></canvas>
+      <div id="depth-meter">
+        <div class="depth-label">DEPTH</div>
+        <div class="depth-value"><span id="depth-value">0.0</span><small>m</small></div>
+        <div class="depth-strata" id="depth-strata">Crust</div>
+        <div class="depth-next" id="depth-next"></div>
+      </div>
+      <div id="combo-meter" class="hidden">
+        <span id="combo-text">x1.0</span>
+        <div class="combo-bar"><div id="combo-fill"></div></div>
+      </div>
+      <div id="overdrive-indicator" class="hidden"><span data-ico="bolt"></span> OVERDRIVE <span id="overdrive-hud-timer">15:00</span></div>
+      <div id="tap-hint">TAP TO DRILL</div>
+      <button id="geode-catch" class="hidden" aria-label="Catch bonus"></button>
+      <div id="toast-stack" aria-live="polite"></div>
+      </section>
+
+    <!-- Rewarded boost strip -->
+    <section id="boost-strip">
+      <button class="boost-btn" id="btn-overdrive">
+        <span class="boost-icon" data-ico="bolt"></span>
+        <span class="boost-text"><b id="overdrive-title">2x Overdrive</b><small id="overdrive-sub"><span class="ad-tag">Ad</span> 15 min</small></span>
+      </button>
+      <button class="boost-btn" id="btn-crate">
+        <span class="boost-icon" data-ico="crate"></span>
+        <span class="boost-text"><b>Supply Crate</b><small id="crate-sub"><span class="ad-tag">Ad</span> 10 min ore</small></span>
+      </button>
+      <button class="boost-btn boost-prestige" id="btn-prestige-quick">
+        <span class="boost-icon" data-ico="crystal"></span>
+        <span class="boost-text"><b>Rebirth</b><small id="prestige-quick-sub">500m to go</small></span>
+      </button>
+    </section>
+
+    <!-- Panels -->
+    <main id="panel">
+      <section class="tab-panel" id="panel-rigs" data-tab="rigs">
+        <div class="panel-head">
+          <div class="tap-upgrade" id="tap-upgrade-card"></div>
+          <div class="bulk-toggle" id="bulk-toggle" role="group" aria-label="Bulk buy amount">
+            <button data-bulk="1" class="active">x1</button>
+            <button data-bulk="10">x10</button>
+            <button data-bulk="max">MAX</button>
+          </div>
+        </div>
+        <div id="rig-list" class="card-list"></div>
+      </section>
+
+      <section class="tab-panel hidden" id="panel-tech" data-tab="tech">
+        <div class="panel-title"><h2>Dark Matter Tech Tree</h2><p id="tech-summary"></p></div>
+        <div id="tech-list" class="card-list"></div>
+      </section>
+
+      <section class="tab-panel hidden" id="panel-awards" data-tab="awards">
+        <div class="panel-title"><h2>Achievements</h2><p id="awards-summary"></p></div>
+        <div id="awards-list" class="card-list"></div>
+      </section>
+
+      <section class="tab-panel hidden" id="panel-core" data-tab="core">
+        <div class="prestige-card" id="prestige-card"></div>
+        <div class="panel-title"><h2>Lifetime Stats</h2></div>
+        <div id="stats-list" class="stats-grid"></div>
+      </section>
+    </main>
+
+    <!-- Navigation tabs -->
+    <nav id="tabs" aria-label="Main navigation">
+      <button class="tab-btn active" data-target="rigs"><span class="tab-icon" data-ico="pick"></span><span>Rigs</span></button>
+      <button class="tab-btn" data-target="tech"><span class="tab-icon" data-ico="crystal"></span><span>Tech</span><i class="badge hidden" id="badge-tech"></i></button>
+      <button class="tab-btn" data-target="awards"><span class="tab-icon" data-ico="trophy"></span><span>Awards</span><i class="badge hidden" id="badge-awards"></i></button>
+      <button class="tab-btn" data-target="core"><span class="tab-icon" data-ico="core"></span><span>Core</span><i class="badge hidden" id="badge-core"></i></button>
+    </nav>
+
+    <!-- Dedicated banner safe zone: always reserved, never overlaps game controls -->
+    <div id="banner-safe-zone" aria-label="Advertisement"></div>
+  </div>
+
+  <!-- Welcome back (offline earnings) -->
+  <div class="modal-backdrop hidden" id="offline-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+      <div class="modal-kicker">DRONES KEPT WORKING</div>
+      <h2 id="offline-title">Welcome Back!</h2>
+      <p class="modal-text" id="offline-time"></p>
+      <div class="big-reward"><span class="ore-icon"></span><span id="offline-amount">0</span></div>
+      <p class="modal-sub" id="offline-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-offline-double"><span class="ad-tag">Ad</span> Claim 2x Offline Earnings</button>
+        <button class="btn" id="btn-offline-claim">Collect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prestige confirm -->
+  <div class="modal-backdrop hidden" id="prestige-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prestige-title">
+      <div class="modal-kicker">CORE REBIRTH</div>
+      <h2 id="prestige-title">Collapse the Shaft?</h2>
+      <p class="modal-text">Rebirth resets ore, rigs, tap power and depth. You keep Dark Matter, Tech, Gems and Achievements.</p>
+      <div class="big-reward dm"><span class="dm-icon"></span><span id="prestige-gain">0</span></div>
+      <p class="modal-sub" id="prestige-gain-note"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-reward" id="btn-prestige-bonus"><span class="ad-tag">Ad</span> Rebirth with +25% Dark Matter</button>
+        <button class="btn btn-dm" id="btn-prestige-confirm">Rebirth</button>
+        <button class="btn btn-ghost" id="btn-prestige-cancel">Keep drilling</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="settings-row"><span>Sound effects</span><button class="btn btn-small" id="btn-settings-mute">On</button></div>
+      <div class="settings-row"><span>Screen shake</span><button class="btn btn-small" id="btn-settings-shake">On</button></div>
+      <div class="settings-row"><span>Privacy</span><button class="btn btn-small" id="btn-privacy">Privacy Preferences</button></div>
+      <div class="settings-row"><span>Progress</span><button class="btn btn-small btn-danger" id="btn-reset">Reset Save</button></div>
+      <p class="modal-sub" id="settings-info">Deep Core Idle MVP &middot; auto-saves every 5s</p>
+      <div class="modal-actions"><button class="btn btn-primary" id="btn-settings-close">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Reset confirm -->
+  <div class="modal-backdrop hidden" id="reset-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>Reset all progress?</h2>
+      <p class="modal-text">This permanently deletes your mine, Dark Matter, Tech and Achievements.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-reset-confirm">Yes, delete everything</button>
+        <button class="btn" id="btn-reset-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Core Rush (UTC-seeded 60s daily challenge). Stops above the 56px banner safe zone. -->
+  <div id="rush-overlay" class="rush-overlay hidden" role="dialog" aria-modal="true" aria-label="Daily Core Rush">
+    <div class="rush-top">
+      <div class="rush-title"><b><span data-ico="calendar"></span> Daily Core Rush <span id="rush-day"></span></b><small id="rush-mod"></small></div>
+      <button class="icon-btn" id="btn-rush-quit" aria-label="End rush early" title="End rush" data-ico="close"></button>
+    </div>
+    <div class="rush-stats">
+      <div class="rush-stat"><small>TIME</small><b id="rush-timer">60.0</b></div>
+      <div class="rush-stat"><small>DEPTH</small><b><span id="rush-depth">0.0</span><i>m</i></b></div>
+      <div class="rush-stat"><small>SCORE</small><b id="rush-score">0</b></div>
+    </div>
+    <div class="rush-timebar"><div id="rush-timebar-fill"></div></div>
+    <div class="rush-area" id="rush-area">
+      <canvas id="rush-canvas"></canvas>
+      <div class="rush-combo hidden" id="rush-combo"></div>
+      <div class="rush-target hidden" id="rush-target"></div>
+      <div class="rush-hint" id="rush-hint">TAP ANYWHERE TO DRILL FAST</div>
+      <button id="rush-geode" class="hidden" aria-label="Catch Golden Geode"></button>
+      <div class="rush-count hidden" id="rush-count">3</div>
+    </div>
+  </div>
+
+  <!-- Daily Core Rush results -->
+  <div class="modal-backdrop hidden" id="rush-result-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rush-result-title">
+      <div class="modal-kicker" id="rush-result-kicker">DAILY CORE RUSH</div>
+      <h2 id="rush-result-title">Time's up!</h2>
+      <div class="big-reward"><span id="rush-result-score">0</span><small class="rush-pts-label">pts</small></div>
+      <p class="modal-text" id="rush-result-detail"></p>
+      <p class="modal-sub" id="rush-result-sub"></p>
+      <div class="modal-actions column">
+        <button class="btn btn-primary" id="btn-rush-share"><span data-ico="share"></span> Challenge a friend</button>
+        <button class="btn" id="btn-rush-board"><span data-ico="trophy"></span> Daily leaderboard &amp; attempts</button>
+        <button class="btn btn-ghost" id="btn-rush-back">Back to my mine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End rush early confirm -->
+  <div class="modal-backdrop hidden" id="rush-quit-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>End this rush early?</h2>
+      <p class="modal-text">Your score so far will be submitted. This attempt is already used.</p>
+      <div class="modal-actions column">
+        <button class="btn btn-danger" id="btn-rush-quit-yes">End &amp; submit</button>
+        <button class="btn" id="btn-rush-quit-no">Keep drilling</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+
+  <script src="audio.js"></script>
+  <script src="ad-manager.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

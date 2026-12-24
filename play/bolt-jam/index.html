@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#15171b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Bolt Jam</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='%23f2a93b' stroke='%238a5310' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%234a4f57'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="social-competitive.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" aria-label="Menu">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="pill coin-pill" id="coin-pill" title="Workshop Coins">
+          <span class="coin-ico" aria-hidden="true"></span>
+          <span id="coin-count">0</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="level-row"><span id="level-label">LEVEL 1</span></div>
+        <div class="sub-score-row">
+          <span class="best-label" id="pattern-label">3 COLORS</span>
+          <span id="combo-badge" class="combo-badge hidden">DAILY</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="pill star-pill" title="Plates dropped"><span class="star-ico" aria-hidden="true">⬢</span><span id="star-count">0/0</span></div>
+        <button id="btn-trophy" class="icon-btn trophy-btn" aria-label="Weekly League and Daily Workshop">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span class="sc-dot hidden"></span>
+        </button>
+        <button id="btn-settings" class="icon-btn" aria-label="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="progress-bar" aria-label="Workshop progress">
+      <div class="prog-row">
+        <span id="mode-pill" class="mode-pill">WORKSHOP</span>
+        <span id="tiles-left-label">Plates: 0/0</span>
+        <span id="streak-pill" class="streak-pill">Day Streak 1/7</span>
+      </div>
+      <div class="bars">
+        <div class="progress-track level-track" title="Plates dropped"><div id="level-progress-fill" class="progress-fill jade"></div></div>
+        <div class="progress-track combo-track" title="Day streak"><div id="combo-fill" class="progress-fill gold"></div></div>
+      </div>
+    </section>
+
+    <main id="play-row">
+      <section id="stage">
+        <canvas id="game-canvas" aria-label="Bolt Jam workshop pegboard"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <aside id="booster-rail" class="side-panel" aria-label="Toolboxes, tray, boosters and stats">
+        <div class="side-stats">
+          <div class="side-card"><span class="side-lbl">LEVEL</span><strong id="side-level">1</strong></div>
+          <div class="side-card"><span class="side-lbl">MOVES</span><strong id="side-moves">0</strong></div>
+          <div class="side-card"><span class="side-lbl">PLATES</span><strong id="side-sealed">0/0</strong></div>
+          <div class="side-card"><span class="side-lbl">STREAK</span><strong id="side-streak">1/7</strong></div>
+        </div>
+        <div id="side-bench" class="side-bench" aria-label="Color toolboxes and holding tray"></div>
+        <div class="rail-boosters" id="rail-boosters"></div>
+      </aside>
+    </main>
+
+    <nav id="boosters" aria-label="Workshop Boosters">
+      <button class="booster" data-boost="undo">
+        <span class="b-ico undo-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
+        <span class="b-meta"><span class="b-name">Undo</span><span class="b-cost" data-cost="undo">3 Free</span></span>
+      </button>
+      <button class="booster" data-boost="hole">
+        <span class="b-ico hole-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="8" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="3" stroke-dasharray="2.2 2"/><path d="M17.5 9.6v4.8M15.1 12h4.8" stroke-linecap="round"/></svg></span>
+        <span class="b-meta"><span class="b-name">+1 Hole</span><span class="b-cost" data-cost="hole">▶ Ad</span></span>
+      </button>
+      <button class="booster" data-boost="toolbox">
+        <span class="b-ico toolbox-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M9 9V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V9"/></svg></span>
+        <span class="b-meta"><span class="b-name">+Toolbox</span><span class="b-cost" data-cost="toolbox">▶ Ad</span></span>
+      </button>
+      <button class="booster" data-boost="hammer">
+        <span class="b-ico hammer-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3l7 7-3 3-7-7z"/><path d="M12.5 8.5L4 17a1.8 1.8 0 0 0 2.5 2.5l8.5-8.5"/></svg></span>
+        <span class="b-meta"><span class="b-name">Hammer</span><span class="b-cost" data-cost="hammer">▶ Ad</span></span>
+      </button>
+    </nav>
+
+    <!-- Isolated 56px Bottom Banner Safe Zone -->
+    <footer id="banner-container" aria-label="Advertisement">
+      <div id="banner-placeholder">
+        <span class="ad-tag">AD</span>
+        <span class="ad-copy">AdMob Test Banner · 320×50</span>
+      </div>
+    </footer>
+
+    <!-- Home / Menu -->
+    <div id="home-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="card home-card">
+        <div class="crest-badge" aria-hidden="true"><svg viewBox="0 0 64 64" width="60" height="60"><rect x="6" y="30" width="52" height="22" rx="6" fill="rgba(90,200,230,0.35)" stroke="#bfefff" stroke-width="2"/><polygon points="32,4 46,12 46,28 32,36 18,28 18,12" fill="#f2a93b" stroke="#8a5310" stroke-width="2.5"/><circle cx="32" cy="20" r="5" fill="#4a4f57"/><circle cx="30" cy="18" r="1.8" fill="#fff" opacity=".8"/><circle cx="14" cy="41" r="4" fill="#e2453f"/><circle cx="50" cy="41" r="4" fill="#2fb36b"/></svg></div>
+        <h1 id="home-title" class="game-title">BOLT JAM</h1>
+        <p class="game-subtitle">Precision Workshop · Nuts &amp; Bolts Puzzle</p>
+
+        <div class="home-stats">
+          <div class="stat-box"><span class="stat-lbl">LEVEL</span><strong id="home-level">1</strong></div>
+          <div class="stat-box"><span class="stat-lbl">COINS</span><strong id="home-coins">0</strong></div>
+          <div class="stat-box"><span class="stat-lbl">STREAK</span><strong id="home-streak">1/7</strong></div>
+        </div>
+
+        <button id="btn-play" class="btn btn-gold btn-lg">Play Level 1</button>
+        <button id="btn-home-daily" class="btn btn-jade">Daily Workshop</button>
+        <div class="btn-row">
+          <button id="btn-home-skins" class="btn btn-dark">How to Play</button>
+          <button id="btn-home-league" class="btn btn-dark">Weekly League</button>
+        </div>
+        <button id="btn-home-friends" class="btn btn-dark">Challenge a Friend</button>
+      </div>
+    </div>
+
+    <!-- Level Complete -->
+    <div id="win-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="card win-card">
+        <div class="go-eyebrow" id="win-eyebrow">WORKSHOP CLEARED</div>
+        <h2 id="win-title">Level Complete!</h2>
+        <div class="win-stars" id="win-stars"><span>★</span><span>★</span><span>★</span></div>
+        <div class="go-score-big" id="win-score">0</div>
+        <div class="go-sub" id="win-sub">0 Moves</div>
+        <div class="go-coins-box">
+          <span>Earned <strong id="win-coins">+0</strong> Coins</span>
+          <button id="btn-double-coins" class="btn btn-sm btn-gold">▶ 2× Coins (Ad)</button>
+        </div>
+        <button id="btn-next-level" class="btn btn-jade btn-lg">Next Level</button>
+        <div class="btn-row">
+          <button id="btn-win-share" class="btn btn-dark">Share Challenge</button>
+          <button id="btn-win-league" class="btn btn-dark">League</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stuck -->
+    <div id="lose-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+      <div class="card lose-card">
+        <div class="go-eyebrow" id="lose-eyebrow">HOLDING TRAY FULL</div>
+        <h2 id="lose-title">No Room for More Bolts</h2>
+        <div class="go-sub" id="lose-sub">The holding tray is full.</div>
+        <button id="btn-revive" class="btn btn-jade btn-lg">▶ Second Chance Revive (Ad)<span class="btn-sub">Moves 3 tray bolts to a magnetic shelf</span></button>
+        <button id="btn-stuck-hole" class="btn btn-gold">▶ +1 Extra Holding Hole (Ad)</button>
+        <button id="btn-stuck-undo" class="btn btn-dark">Undo Last Bolt</button>
+        <button id="btn-retry" class="btn btn-dark">Restart Level</button>
+        <button id="btn-daily-retry" class="btn btn-gold hidden">▶ Daily Retry (Ad)</button>
+        <div class="btn-row">
+          <button id="btn-lose-home" class="btn btn-dark">Menu</button>
+          <button id="btn-lose-share" class="btn btn-dark">Share Challenge</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Play -->
+    <div id="skins-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="skins-title">
+      <div class="card skins-card">
+        <div class="modal-head">
+          <h2 id="skins-title">How to Play</h2>
+          <button id="btn-skins-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <ul class="howto">
+          <li>Tap a bright bolt to unscrew it. Dim bolts are pinned under a higher plate.</li>
+          <li>Bolts fly into an open Color Toolbox of the same color. Each toolbox holds 3.</li>
+          <li>No matching toolbox? The bolt waits in the 5-hole Holding Tray.</li>
+          <li>Remove every bolt from a plate and it tumbles away, revealing bolts beneath.</li>
+          <li>Drop every plate to clear the workshop. Don't fill the tray!</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card settings-card">
+        <div class="modal-head">
+          <h2 id="settings-title">Settings</h2>
+          <button id="btn-settings-close" class="icon-btn sm" aria-label="Close">✕</button>
+        </div>
+        <div class="setting-row"><span>Sound Effects</span><button id="toggle-sound" class="toggle on" aria-pressed="true">ON</button></div>
+        <div class="setting-row"><span>Haptic Vibration</span><button id="toggle-haptics" class="toggle on" aria-pressed="true">ON</button></div>
+        <button id="btn-skins-settings" class="btn btn-dark">How to Play</button>
+        <button id="btn-restart-level" class="btn btn-dark">Restart Level</button>
+        <button id="btn-privacy" class="btn btn-dark">Privacy &amp; Ad Consent (UMP)</button>
+      </div>
+    </div>
+
+    <!-- UMP Consent Modal -->
+    <div id="consent-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="card consent-card">
+        <h2 id="consent-title">Privacy &amp; Ad Preferences</h2>
+        <p class="modal-desc">Bolt Jam is free to play and supported by Google AdMob. Choose how ads are shown to you. You can change this anytime in Settings.</p>
+        <button id="btn-consent-all" class="btn btn-gold">Accept Personalized Ads</button>
+        <button id="btn-consent-limited" class="btn btn-dark">Use Non-Personalized Ads</button>
+        <button id="btn-consent-close" class="btn btn-ghost hidden">Cancel</button>
+      </div>
+    </div>
+
+    <!-- 3-Second Browser Ad Simulator -->
+    <div id="sim-ad" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Simulated Test Ad">
+      <div class="card sim-ad-card">
+        <div class="sim-ad-top">
+          <span class="ad-tag">TEST AD</span>
+          <span id="sim-ad-type">Rewarded Video</span>
+          <span id="sim-ad-timer" class="sim-timer">3</span>
+        </div>
+        <div class="sim-ad-visual">
+          <div class="sim-gem">⬡</div>
+          <div class="sim-ad-title">Google AdMob Test Creative</div>
+          <div id="sim-ad-reward" class="sim-ad-reward">Reward: Undo</div>
+        </div>
+        <div class="progress-track"><div id="sim-ad-bar" class="progress-fill"></div></div>
+        <button id="sim-ad-close" class="btn btn-dark">Skip (no reward) ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ad-manager.js"></script>
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="social-competitive.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
